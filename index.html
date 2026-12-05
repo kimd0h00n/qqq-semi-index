@@ -1,0 +1,2987 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="QQQ·반도체 지수" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#F2F4F6" />
+  <title>QQQ · 반도체 공포·탐욕 지수 | 통합 모바일 앱</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233182F6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,sans-serif' font-weight='800' font-size='28'%3EQS%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%233182F6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='Inter,sans-serif' font-weight='800' font-size='78'%3EQS%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F2F4F6;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F9FAFB;
+      --bg-chip: #F2F4F6;
+      --border-light: #E5E8EB;
+      --text-primary: #191F28;
+      --text-secondary: #4E5968;
+      --text-tertiary: #8B95A1;
+      --blue-strong: #1B64DA;
+      --blue-main: #3182F6;
+      --blue-soft: #E8F3FF;
+      --red-main: #F04452;
+      --red-strong: #D92B3A;
+      --red-soft: #FFECEE;
+      --radius-card: 20px;
+      --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.04);
+      --nav-height: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Inter', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 16px);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+
+    /* Sticky Top Header with Unified Market Switcher */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(242, 244, 246, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(229, 232, 235, 0.75);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    .top-header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .market-switcher {
+      display: inline-flex;
+      background: #E5E8EB;
+      padding: 3px;
+      border-radius: 14px;
+      gap: 3px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .market-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .market-btn.active {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .market-score-dot {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: var(--blue-soft);
+      color: var(--blue-main);
+    }
+
+    .btn-install-app {
+      border: none;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-install-app:hover {
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 22px;
+    }
+
+    .view-hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 12px 12px 20px;
+        gap: 12px;
+      }
+      .card {
+        padding: 18px 16px;
+        border-radius: 18px;
+      }
+      .top-header-inner {
+        padding: 10px 12px;
+      }
+    }
+
+    /* Ticker Strip (QQQ 1-card or Semi 3-cards) */
+    .ticker-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ticker-strip.single {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 560px) {
+      .ticker-strip {
+        gap: 8px;
+      }
+    }
+
+    .mini-ticker-card {
+      background: #FFFFFF;
+      border: 1.5px solid transparent;
+      border-radius: 16px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.12s ease;
+      text-align: left;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ticker-strip.single .mini-ticker-card {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      cursor: default;
+    }
+
+    .mini-ticker-card.selected {
+      border-color: var(--blue-main);
+    }
+
+    .mt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mt-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mt-flag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      background: var(--bg-page);
+      padding: 1px 6px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+
+    .mt-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mt-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .mt-change {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue-main);
+    }
+
+    @media (max-width: 560px) {
+      .mini-ticker-card {
+        padding: 10px 10px;
+      }
+      .mt-price {
+        font-size: 13px;
+      }
+      .mt-flag {
+        display: none;
+      }
+    }
+
+    /* Hero Summary Section */
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero-score-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .fixed-tag {
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .hero-score-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-score-value {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+    }
+
+    .hero-score-max {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      margin-left: -6px;
+    }
+
+    .grade-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .grade-badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .hero-deltas {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      width: 100%;
+      max-width: 350px;
+    }
+
+    .delta-chip {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .delta-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+    }
+
+    .delta-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    /* Linear Spectrum Bar */
+    .spectrum-wrap {
+      margin-top: 20px;
+    }
+
+    .spectrum-track-outer {
+      position: relative;
+      padding: 12px 0 6px;
+    }
+
+    .spectrum-track {
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        #1B64DA 0%,
+        #3182F6 28%,
+        #8B95A1 50%,
+        #F66D77 72%,
+        #F04452 100%
+      );
+      position: relative;
+    }
+
+    .spectrum-ticks {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .spectrum-tick {
+      width: 2px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .spectrum-tick:first-child,
+    .spectrum-tick:last-child {
+      opacity: 0;
+    }
+
+    .spectrum-thumb {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 4px solid var(--blue-main);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
+      transition: left 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+      z-index: 2;
+    }
+
+    .spectrum-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      margin-top: 6px;
+    }
+
+    /* 5-Stage Guide Strip */
+    .tier-grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 720px) {
+      .tier-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .tier-item {
+      border-radius: 14px;
+      padding: 10px 11px;
+      background: var(--bg-subtle);
+      border: 1.5px solid transparent;
+    }
+
+    .tier-item.active {
+      background: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .tier-range {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      margin-bottom: 2px;
+    }
+
+    .tier-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .tier-action {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Chart Card */
+    .chart-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .chart-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch-price {
+      width: 14px;
+      height: 3px;
+      border-radius: 2px;
+      background: #9CA3AF;
+    }
+
+    .legend-swatch-fg {
+      width: 18px;
+      height: 3px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, #3182F6 0%, #8B95A1 50%, #F04452 100%);
+    }
+
+    .chart-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .bench-segmented {
+      display: inline-flex;
+      background: var(--bg-page);
+      padding: 3px;
+      border-radius: 12px;
+      gap: 2px;
+    }
+
+    .bench-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .bench-btn.active {
+      background: #FFFFFF;
+      color: var(--blue-main);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .chart-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+
+    .tf-segmented {
+      display: inline-flex;
+      background: var(--bg-page);
+      padding: 3px;
+      border-radius: 12px;
+      gap: 2px;
+    }
+
+    .tf-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .tf-btn.active {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .zoom-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .zoom-btn {
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 7px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .zoom-btn-reset {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 0 9px;
+    }
+
+    .chart-stage {
+      position: relative;
+      width: 100%;
+      height: 345px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+
+    .chart-stage.tall {
+      height: 435px;
+    }
+
+    .chart-stage:active {
+      cursor: grabbing;
+    }
+
+    @media (max-width: 640px) {
+      .chart-stage {
+        height: 285px;
+      }
+      .chart-stage.tall {
+        height: 365px;
+      }
+    }
+
+    #dualChart {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      z-index: 20;
+      background: rgba(25, 31, 40, 0.94);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 12px;
+      min-width: 180px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .chart-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .tt-date {
+      font-size: 11px;
+      color: #B0B8C1;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .tt-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 3px;
+    }
+
+    .tt-label {
+      color: #D1D6DB;
+      font-weight: 500;
+    }
+
+    .tt-val {
+      font-weight: 700;
+    }
+
+    .tt-badge {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .chart-footer-bar {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .chart-range-label {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .intraday-notice {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-soft);
+      color: var(--blue-strong);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .intraday-notice.visible {
+      display: flex;
+    }
+
+    /* Fixed 8 Indicators Card */
+    .indicators-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .active-count-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue-main);
+      background: var(--blue-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .indicator-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .indicator-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    .ind-card {
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 15px 16px;
+      background: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .ind-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .ind-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .ind-desc {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .ind-weight-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: var(--bg-page);
+      padding: 4px 9px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+
+    .ind-metrics {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .ind-raw {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .ind-score-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ind-contrib {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+    }
+
+    .ind-score-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    .ind-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--bg-page);
+      overflow: hidden;
+    }
+
+    .ind-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Upgraded Market Pulse & Engaging News Section */
+    .pulse-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 3-Second Briefing Banner */
+    .briefing-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .briefing-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .briefing-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .sentiment-ratio-pill {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue-main);
+      background: var(--blue-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .briefing-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .briefing-line {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .b-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    /* Catalyst D-Day Strip */
+    .catalyst-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .catalyst-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .catalyst-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .dday-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: var(--text-primary);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .dday-badge.urgent {
+      background: var(--red-main);
+    }
+
+    .cat-date {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      font-weight: 600;
+    }
+
+    .cat-event {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .cat-hint {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    /* Impact-Tagged News List */
+    .news-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .news-filters {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      border: none;
+      background: var(--bg-chip);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--text-primary);
+      color: #FFFFFF;
+    }
+
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .news-card {
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 14px 15px;
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .news-card:hover {
+      border-color: #CBD5E1;
+      background: #FCFDFE;
+    }
+
+    .news-top-tags {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+
+    .tag-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .impact-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 7px;
+    }
+
+    .impact-pill.fear {
+      background: var(--blue-soft);
+      color: var(--blue-strong);
+    }
+
+    .impact-pill.greed {
+      background: var(--red-soft);
+      color: var(--red-main);
+    }
+
+    .impact-pill.neutral {
+      background: var(--bg-page);
+      color: var(--text-secondary);
+    }
+
+    .ind-link-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .news-source {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      font-weight: 500;
+    }
+
+    .news-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+      line-height: 1.45;
+    }
+
+    .debate-box {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-light);
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .news-card.expanded .debate-box {
+      display: flex;
+    }
+
+    .debate-row {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    .debate-label-bull {
+      color: var(--red-main);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    .debate-label-bear {
+      color: var(--blue-main);
+      font-weight: 700;
+      margin-right: 6px;
+    }
+
+    /* Native-Style Bottom Tab Navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-light);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .bottom-nav-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      height: var(--nav-height);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+    }
+
+    .nav-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-tertiary);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .nav-tab svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 2;
+    }
+
+    .nav-tab.active {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .nav-tab.active svg {
+      color: var(--blue-main);
+    }
+
+    /* Install App Bottom Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 31, 40, 0.45);
+      z-index: 80;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 22px 20px 20px;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, 0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-close {
+      border: none;
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .install-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .install-box {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .install-os {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .install-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .btn-sheet-ok {
+      width: 100%;
+      border: none;
+      background: var(--blue-main);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 13px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .disclaimer-footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      padding: 4px 8px 8px;
+    }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="top-header-inner">
+      <div class="market-switcher" role="tablist" aria-label="시장 선택">
+        <button type="button" class="market-btn active" data-market="qqq">
+          <span>나스닥 QQQ</span>
+          <span id="pillScoreQqq" class="market-score-dot tabular-nums">34.7</span>
+        </button>
+        <button type="button" class="market-btn" data-market="semi">
+          <span>반도체 (한·미)</span>
+          <span id="pillScoreSemi" class="market-score-dot tabular-nums">29.7</span>
+        </button>
+      </div>
+      <button type="button" id="btnInstallApp" class="btn-install-app" aria-label="폰 홈 화면에 추가 안내">
+        앱 추가
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Dynamic Ticker Strip -->
+    <section class="ticker-strip single" id="secTickers" aria-label="핵심 시세"></section>
+
+    <!-- 1. Hero Summary Card -->
+    <section class="card" id="secHero" aria-label="오늘의 공포 탐욕 종합 점수">
+      <div class="hero-top">
+        <div class="hero-score-block">
+          <div class="hero-eyebrow">
+            <span id="heroTitleLabel">나스닥(QQQ) 종합 점수</span>
+            <span class="fixed-tag">8개 지표 고정</span>
+            <span id="heroDateLabel" class="tabular-nums">2026.12.04 마감</span>
+          </div>
+          <div class="hero-score-row">
+            <span id="heroScore" class="hero-score-value tabular-nums">--</span>
+            <span class="hero-score-max tabular-nums">/ 100</span>
+            <span id="heroGradeBadge" class="grade-badge">
+              <span class="grade-badge-dot"></span>
+              <span id="heroGradeText">계산 중</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-deltas tabular-nums">
+          <div class="delta-chip">
+            <span class="delta-label">전일 대비</span>
+            <span id="delta1d" class="delta-val">--</span>
+          </div>
+          <div class="delta-chip">
+            <span class="delta-label">1주일 전</span>
+            <span id="delta1w" class="delta-val">--</span>
+          </div>
+          <div class="delta-chip">
+            <span class="delta-label">1개월 전</span>
+            <span id="delta1m" class="delta-val">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Linear Spectrum Bar -->
+      <div class="spectrum-wrap">
+        <div class="spectrum-track-outer">
+          <div class="spectrum-track">
+            <div class="spectrum-ticks">
+              <span class="spectrum-tick"></span>
+              <span class="spectrum-tick"></span>
+              <span class="spectrum-tick"></span>
+              <span class="spectrum-tick"></span>
+              <span class="spectrum-tick"></span>
+              <span class="spectrum-tick"></span>
+            </div>
+            <div id="spectrumThumb" class="spectrum-thumb" style="left: 35%;"></div>
+          </div>
+        </div>
+        <div class="spectrum-scale tabular-nums">
+          <span>0 극단적 공포</span>
+          <span>20</span>
+          <span>40</span>
+          <span>60</span>
+          <span>80</span>
+          <span>100 극단적 탐욕</span>
+        </div>
+      </div>
+
+      <!-- 5-Stage Action Guide -->
+      <div class="tier-grid" id="tierGrid">
+        <div class="tier-item" data-tier="0">
+          <div class="tier-range tabular-nums">0 ~ 20</div>
+          <div class="tier-name">극단적 공포</div>
+          <div class="tier-action">강력 분할 매수</div>
+        </div>
+        <div class="tier-item" data-tier="1">
+          <div class="tier-range tabular-nums">21 ~ 40</div>
+          <div class="tier-name">공포</div>
+          <div class="tier-action">분할 매수</div>
+        </div>
+        <div class="tier-item" data-tier="2">
+          <div class="tier-range tabular-nums">41 ~ 60</div>
+          <div class="tier-name">중립</div>
+          <div class="tier-action">관망 및 보유</div>
+        </div>
+        <div class="tier-item" data-tier="3">
+          <div class="tier-range tabular-nums">61 ~ 80</div>
+          <div class="tier-name">탐욕</div>
+          <div class="tier-action">일부 비중 축소</div>
+        </div>
+        <div class="tier-item" data-tier="4">
+          <div class="tier-range tabular-nums">81 ~ 100</div>
+          <div class="tier-name">극단적 탐욕</div>
+          <div class="tier-action">적극 비중 축소</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Dual Y-Axis Interactive Chart Card -->
+    <section class="card" id="secChart" aria-label="10년 가격 및 공포 탐욕 차트">
+      <div class="chart-header">
+        <div class="chart-title-group">
+          <h2 class="section-title" id="chartTitleText">QQQ × 공포·탐욕 추이</h2>
+          <div class="chart-legend">
+            <span class="legend-item">
+              <span class="legend-swatch-price"></span>
+              <span id="legendPriceLabel">QQQ 가격 (좌측, USD)</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-swatch-fg"></span>
+              <span>공포·탐욕 점수 (우측)</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-toolbar">
+        <div class="bench-segmented view-hidden" id="benchSwitcher" role="tablist" aria-label="반도체 종목 선택">
+          <button type="button" class="bench-btn active" data-bench="soxx">SOXX</button>
+          <button type="button" class="bench-btn" data-bench="sec">삼성전자</button>
+          <button type="button" class="bench-btn" data-bench="hynix">SK하이닉스</button>
+        </div>
+
+        <div class="chart-controls">
+          <div class="tf-segmented" role="tablist" aria-label="차트 타임프레임">
+            <button type="button" class="tf-btn" data-tf="5m">5분</button>
+            <button type="button" class="tf-btn active" data-tf="1d">일</button>
+            <button type="button" class="tf-btn" data-tf="1w">주</button>
+            <button type="button" class="tf-btn" data-tf="1M">월</button>
+            <button type="button" class="tf-btn" data-tf="1Y">년</button>
+          </div>
+          <div class="zoom-group">
+            <button type="button" id="btnZoomOut" class="zoom-btn" title="축소" aria-label="차트 축소">−</button>
+            <button type="button" id="btnZoomIn" class="zoom-btn" title="확대" aria-label="차트 확대">+</button>
+            <button type="button" id="btnZoomReset" class="zoom-btn zoom-btn-reset" title="전체 보기">전체</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="intradayNotice" class="intraday-notice">
+        <span id="intradayNoticeText">5분봉 모드 · 당일 세부 흐름을 표시하며 종합 점수는 확정값으로 수평 유지됩니다.</span>
+      </div>
+
+      <div class="chart-stage" id="chartStage">
+        <canvas id="dualChart"></canvas>
+        <div id="chartTooltip" class="chart-tooltip tabular-nums"></div>
+      </div>
+
+      <div class="chart-footer-bar">
+        <span id="chartRangeLabel" class="chart-range-label tabular-nums">2016.01 ~ 2026.12</span>
+        <span>핀치·휠 확대/축소 · 드래그 이동</span>
+      </div>
+    </section>
+
+    <!-- 3. Fixed 8 Indicators Breakdown Card -->
+    <section class="card" id="secIndicators" aria-label="고정 8개 지표 구성 현황">
+      <div class="indicators-header">
+        <h2 class="section-title" id="indSectionTitle">구성 지표 현황 (8개 고정)</h2>
+        <span class="active-count-pill tabular-nums">비율 고정 · 합계 100%</span>
+      </div>
+      <div class="indicator-grid" id="indicatorGrid"></div>
+    </section>
+
+    <!-- 4. Upgraded Market Pulse & Impact News Card -->
+    <section class="card" id="secNews" aria-label="시장 3초 브리핑 및 핵심 이슈">
+      <div class="pulse-stack">
+        <!-- 3-Second Briefing -->
+        <div class="briefing-box">
+          <div class="briefing-head">
+            <span class="briefing-label" id="briefingTitle">오늘의 3초 시황 브리핑</span>
+            <span class="sentiment-ratio-pill" id="briefingMood">공포 우세 · 악재 3 / 호재 1</span>
+          </div>
+          <div class="briefing-lines" id="briefingLines"></div>
+        </div>
+
+        <!-- Upcoming Catalyst D-Day Strip -->
+        <div>
+          <div class="section-title" style="font-size:15px;margin-bottom:10px;">다가오는 빅 이벤트 D-Day</div>
+          <div class="catalyst-strip" id="catalystStrip"></div>
+        </div>
+
+        <!-- Impact-Tagged News List with Bull/Bear Debate -->
+        <div class="news-header">
+          <h2 class="section-title" style="font-size:16px;">점수를 움직인 핵심 이슈</h2>
+          <div class="news-filters" id="newsFilters" role="tablist" aria-label="이슈 필터"></div>
+        </div>
+        <div class="news-list" id="newsList"></div>
+      </div>
+    </section>
+
+    <footer class="disclaimer-footer">
+      2016~2026년 QQQ·SOXX·삼성전자·SK하이닉스 시세 기반 8개 지표 고정 통합 앱 · 투자 참고용
+    </footer>
+  </main>
+
+  <!-- Mobile App Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="하단 앱 메뉴">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-tab active" data-tab="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5 12 3l9 7.5"></path>
+          <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"></path>
+        </svg>
+        <span>홈</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="chart">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3v18h18"></path>
+          <path d="m19 9-5 5-4-4-3 3"></path>
+        </svg>
+        <span>차트</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="indicators">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>지표(8)</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="news">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path>
+        </svg>
+        <span>시황·이슈</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Install to Phone Home Screen Sheet -->
+  <div id="installModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="installModalTitle" class="modal-title">폰에서 앱처럼 바로 보기</h3>
+        <button type="button" id="btnCloseModal" class="modal-close" aria-label="닫기">×</button>
+      </div>
+      <div class="install-steps">
+        <div class="install-box">
+          <div class="install-os">iPhone (Safari)</div>
+          <div class="install-desc">하단 <strong>공유 버튼(□↑)</strong>을 누른 뒤 <strong>‘홈 화면에 추가’</strong>를 선택하면 QQQ·반도체 통합 앱 아이콘으로 실행됩니다.</div>
+        </div>
+        <div class="install-box">
+          <div class="install-os">Android (Chrome / 삼성 인터넷)</div>
+          <div class="install-desc">우측 상단 <strong>메뉴(⋮)</strong>에서 <strong>‘홈 화면에 추가’</strong> 또는 <strong>‘앱 설치’</strong>를 선택하면 홈 화면에서 바로 열 수 있습니다.</div>
+        </div>
+      </div>
+      <button type="button" id="btnModalOk" class="btn-sheet-ok">확인</button>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================
+         1. Grade & Color Helpers
+         ========================================================= */
+      const GRADES = [
+        { min: 0, max: 20, label: '극단적 공포', action: '강력 분할 매수', color: '#1B64DA', bg: '#E8F3FF', tier: 0 },
+        { min: 21, max: 40, label: '공포', action: '분할 매수', color: '#3182F6', bg: '#EBF4FF', tier: 1 },
+        { min: 41, max: 60, label: '중립', action: '관망 및 보유', color: '#4E5968', bg: '#F2F4F6', tier: 2 },
+        { min: 61, max: 80, label: '탐욕', action: '일부 비중 축소', color: '#F04452', bg: '#FFECEE', tier: 3 },
+        { min: 81, max: 100, label: '극단적 탐욕', action: '적극 비중 축소', color: '#D92B3A', bg: '#FFE2E5', tier: 4 }
+      ];
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function getGrade(score) {
+        const s = Math.round(clamp(score, 0, 100));
+        if (s <= 20) return GRADES[0];
+        if (s <= 40) return GRADES[1];
+        if (s <= 60) return GRADES[2];
+        if (s <= 80) return GRADES[3];
+        return GRADES[4];
+      }
+
+      function scoreToStrokeColor(score) {
+        const s = clamp(score, 0, 100);
+        const stops = [
+          { p: 0, r: 27, g: 100, b: 218 },
+          { p: 30, r: 49, g: 130, b: 246 },
+          { p: 50, r: 107, g: 118, b: 132 },
+          { p: 72, r: 246, g: 109, b: 119 },
+          { p: 100, r: 240, g: 68, b: 82 }
+        ];
+        for (let i = 0; i < stops.length - 1; i++) {
+          const a = stops[i], b = stops[i + 1];
+          if (s >= a.p && s <= b.p) {
+            const t = (s - a.p) / (b.p - a.p);
+            const r = Math.round(a.r + (b.r - a.r) * t);
+            const g = Math.round(a.g + (b.g - a.g) * t);
+            const bl = Math.round(a.b + (b.b - a.b) * t);
+            return `rgb(${r}, ${g}, ${bl})`;
+          }
+        }
+        return '#4E5968';
+      }
+
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      /* =========================================================
+         2. Fixed 8 Indicator Metadata (User's Exact Ratios)
+         ========================================================= */
+      const FIXED_WEIGHTS = [12 / 89, 12 / 89, 11 / 89, 11 / 89, 10 / 89, 10 / 89, 12 / 89, 11 / 89];
+      const FIXED_PCTS = ['13.5%', '13.5%', '12.4%', '12.4%', '11.2%', '11.2%', '13.5%', '12.4%'];
+
+      const INDICATOR_META = {
+        qqq: [
+          { name: 'VXN', desc: '나스닥 변동성 지수 · 높을수록 공포', fmt: v => `${v.toFixed(2)} pt` },
+          { name: '하이일드 스프레드', desc: '신용 위험 프리미엄 · 높을수록 공포', fmt: v => `${v.toFixed(2)}%` },
+          { name: '안전자산 선호도', desc: 'QQQ vs 미국채 20일 수익률 차', fmt: v => `${v >= 0 ? '+' : ''}${v.toFixed(2)}%p` },
+          { name: '풋/콜 옵션 비율', desc: '옵션 헤지 심리 · 높을수록 공포', fmt: v => v.toFixed(2) },
+          { name: '장단기 금리차', desc: '미국채 10년물 − 2년물', fmt: v => `${v >= 0 ? '+' : ''}${v.toFixed(2)}%p` },
+          { name: '미국 달러 인덱스', desc: 'DXY 강세 시 유동성 위축·공포', fmt: v => v.toFixed(2) },
+          { name: '200일 이동평균선 이격도', desc: 'QQQ 장기 추세 대비 과열·침체', fmt: v => `${v >= 0 ? '+' : ''}${v.toFixed(2)}%` },
+          { name: 'RSI (14일)', desc: 'QQQ 단기 과매수·과매도 모멘텀', fmt: v => v.toFixed(1) }
+        ],
+        semi: [
+          { name: 'VXN (기술·반도체 변동성)', desc: '나스닥·반도체 변동성 · 높을수록 공포', fmt: v => `${v.toFixed(2)} pt` },
+          { name: '하이일드 스프레드', desc: '신용 위험 프리미엄 · 높을수록 공포', fmt: v => `${v.toFixed(2)}%` },
+          { name: '안전자산 선호도', desc: '반도체 통합지수 vs 미국채 20일 수익률 차', fmt: v => `${v >= 0 ? '+' : ''}${v.toFixed(2)}%p` },
+          { name: '반도체 풋/콜 옵션 비율', desc: 'SOXX·반도체 헤지 심리 · 높을수록 공포', fmt: v => v.toFixed(2) },
+          { name: '장단기 금리차', desc: '미국채 10년물 − 2년물', fmt: v => `${v >= 0 ? '+' : ''}${v.toFixed(2)}%p` },
+          { name: '미국 달러 인덱스', desc: 'DXY 강세 시 글로벌·한국 반도체 수급 위축', fmt: v => v.toFixed(2) },
+          { name: '200일 이동평균선 이격도', desc: 'SOXX·삼성전자·SK하이닉스 통합 기준', fmt: v => `${v >= 0 ? '+' : ''}${v.toFixed(2)}%` },
+          { name: 'RSI (14일)', desc: 'SOXX·삼성전자·SK하이닉스 통합 모멘텀', fmt: v => v.toFixed(1) }
+        ]
+      };
+
+      /* =========================================================
+         3. Grounded 10-Year Historical Anchors (2016 ~ 2026-12-04)
+         ========================================================= */
+      const QQQ_MONTHLY = [
+        ['2015-12-31', 111.86], ['2016-01-29', 104.13], ['2016-02-29', 102.50], ['2016-03-31', 109.20],
+        ['2016-06-30', 107.54], ['2016-09-30', 118.72], ['2016-12-30', 118.48], ['2017-06-30', 137.64],
+        ['2017-12-29', 155.76], ['2018-08-31', 186.65], ['2018-12-31', 154.26], ['2019-06-28', 186.74],
+        ['2019-12-31', 212.61], ['2020-02-19', 236.98], ['2020-03-23', 169.30], ['2020-03-31', 190.40],
+        ['2020-08-31', 294.88], ['2020-12-31', 313.74], ['2021-06-30', 354.43], ['2021-11-19', 403.99],
+        ['2021-12-31', 397.85], ['2022-06-30', 280.28], ['2022-10-14', 260.10], ['2022-12-30', 266.28],
+        ['2023-07-31', 383.68], ['2023-10-31', 350.87], ['2023-12-29', 409.52], ['2024-06-28', 479.11],
+        ['2024-12-31', 511.23], ['2025-03-31', 468.92], ['2025-09-30', 600.37], ['2025-12-31', 614.31],
+        ['2026-03-30', 557.08], ['2026-05-29', 738.31], ['2026-09-30', 739.77], ['2026-10-06', 759.66],
+        ['2026-10-30', 690.49], ['2026-11-04', 691.95], ['2026-11-05', 647.05], ['2026-11-11', 690.38],
+        ['2026-11-20', 608.45], ['2026-11-25', 633.93], ['2026-11-30', 658.15], ['2026-12-01', 670.01],
+        ['2026-12-02', 666.26], ['2026-12-03', 672.16], ['2026-12-04', 654.41]
+      ];
+
+      const SOXX_ANCHORS = [
+        ['2015-12-31', 7.29], ['2016-01-29', 6.74], ['2016-06-30', 7.74], ['2016-12-30', 10.35],
+        ['2017-12-29', 14.76], ['2018-08-31', 16.82], ['2018-12-31', 14.14], ['2019-12-31', 23.66],
+        ['2020-02-19', 24.90], ['2020-03-23', 16.20], ['2020-12-31', 36.96], ['2021-12-31', 54.06],
+        ['2022-06-30', 35.21], ['2022-10-14', 29.80], ['2022-12-30', 35.92], ['2023-07-31', 55.91],
+        ['2023-12-29', 61.18], ['2024-06-28', 79.11], ['2024-12-31', 69.96], ['2025-04-30', 59.92],
+        ['2025-12-31', 99.86], ['2026-03-31', 109.18], ['2026-06-30', 213.17], ['2026-09-30', 189.55],
+        ['2026-10-30', 157.17], ['2026-11-30', 138.35], ['2026-12-03', 147.30], ['2026-12-04', 137.60]
+      ];
+
+      const SEC_ANCHORS = [
+        ['2015-12-31', 25200], ['2016-12-30', 36000], ['2017-11-01', 57200], ['2018-12-28', 38700],
+        ['2019-12-30', 55800], ['2020-03-23', 42500], ['2021-01-11', 91000], ['2022-09-30', 52600],
+        ['2023-12-28', 78500], ['2024-07-11', 87800], ['2024-11-14', 53500], ['2025-12-30', 124000],
+        ['2026-03-31', 142000], ['2026-06-30', 358000], ['2026-09-30', 268000], ['2026-11-04', 218000],
+        ['2026-11-25', 170700], ['2026-11-30', 191700], ['2026-12-01', 193200], ['2026-12-02', 195500],
+        ['2026-12-03', 201000], ['2026-12-04', 188800]
+      ];
+
+      const HYNIX_ANCHORS = [
+        ['2015-12-31', 30750], ['2016-12-30', 44700], ['2018-05-25', 95300], ['2018-12-28', 60500],
+        ['2019-12-30', 94100], ['2020-03-23', 69000], ['2021-03-02', 148500], ['2022-12-29', 75000],
+        ['2023-12-28', 141500], ['2024-07-11', 241000], ['2024-12-30', 173900], ['2025-12-30', 625000],
+        ['2026-03-31', 790000], ['2026-06-30', 2840000], ['2026-09-30', 1980000], ['2026-10-30', 1520000],
+        ['2026-11-20', 1190000], ['2026-11-30', 1245000], ['2026-12-01', 1260000], ['2026-12-02', 1291000],
+        ['2026-12-03', 1337000], ['2026-12-04', 1253000]
+      ];
+
+      const INTRADAY_ANCHORS = {
+        qqq: [
+          ['09:30', 661.02], ['09:55', 659.15], ['10:10', 654.60], ['10:50', 655.12],
+          ['11:30', 658.11], ['11:55', 659.15], ['12:50', 656.03], ['13:15', 654.71],
+          ['14:35', 657.49], ['15:25', 652.74], ['16:00', 654.41]
+        ],
+        soxx: [
+          ['09:30', 139.92], ['09:45', 138.96], ['10:25', 136.51], ['11:30', 138.63],
+          ['11:55', 139.61], ['12:50', 138.51], ['13:40', 139.67], ['14:35', 139.80],
+          ['15:25', 137.75], ['16:00', 137.60]
+        ],
+        sec: [
+          ['09:05', 203500], ['09:30', 207000], ['10:10', 210250], ['10:40', 207750],
+          ['11:20', 205500], ['12:00', 197200], ['12:30', 195500], ['13:15', 193300],
+          ['13:40', 195350], ['14:25', 191500], ['15:00', 188900], ['15:30', 188800]
+        ],
+        hynix: [
+          ['09:05', 1374000], ['09:30', 1403000], ['10:10', 1430000], ['10:40', 1406000],
+          ['11:20', 1383000], ['12:00', 1329000], ['12:30', 1308000], ['13:15', 1275000],
+          ['13:40', 1294000], ['14:25', 1264000], ['15:00', 1249000], ['15:30', 1253000]
+        ]
+      };
+
+      function interpolateSeries(dates, rawAnchors, seed, roundStep, volScale) {
+        const rand = mulberry32(seed);
+        const anchors = rawAnchors.map(([ds, p]) => [Date.parse(ds + 'T00:00:00Z'), p]);
+        const exactMap = new Map(rawAnchors);
+        const out = new Array(dates.length);
+        let aIdx = 0, bridge = 0;
+
+        for (let i = 0; i < dates.length; i++) {
+          const iso = dates[i];
+          if (exactMap.has(iso)) {
+            out[i] = exactMap.get(iso);
+            bridge = 0;
+            continue;
+          }
+          const ts = Date.parse(iso + 'T00:00:00Z');
+          while (aIdx < anchors.length - 2 && anchors[aIdx + 1][0] < ts) aIdx++;
+          const [t0, p0] = anchors[aIdx];
+          const [t1, p1] = anchors[aIdx + 1];
+          const frac = t1 > t0 ? clamp((ts - t0) / (t1 - t0), 0, 1) : 0;
+          const base = p0 + (p1 - p0) * frac;
+          const year = Number(iso.slice(0, 4));
+          const vol = ((year === 2020 || year === 2022) ? 0.015 : 0.009) * volScale;
+          bridge = bridge * 0.72 + (rand() - 0.5) * 2 * vol;
+          const env = Math.sin(Math.PI * frac);
+          const rawVal = base * (1 + bridge * env);
+          out[i] = roundStep >= 100
+            ? Math.round(rawVal / roundStep) * roundStep
+            : Number(rawVal.toFixed(2));
+        }
+        return out;
+      }
+
+      function buildIntraday(anchors, seed, startMin, endMin, roundStep) {
+        const rand = mulberry32(seed);
+        const pts = anchors.map(([hm, p]) => {
+          const [h, m] = hm.split(':').map(Number);
+          return [h * 60 + m, p];
+        });
+        const out = [];
+        let mIdx = 0;
+        for (let mins = startMin; mins <= endMin; mins += 5) {
+          while (mIdx < pts.length - 2 && pts[mIdx + 1][0] < mins) mIdx++;
+          const [t0, p0] = pts[mIdx];
+          const [t1, p1] = pts[mIdx + 1];
+          const frac = t1 > t0 ? clamp((mins - t0) / (t1 - t0), 0, 1) : 0;
+          const jitter = (mins === t0 || mins === t1) ? 0 : (rand() - 0.5) * (p0 * 0.0035);
+          const rawVal = p0 + (p1 - p0) * frac + jitter;
+          const hh = String(Math.floor(mins / 60)).padStart(2, '0');
+          const mm = String(mins % 60).padStart(2, '0');
+          out.push({
+            date: '2026-12-04 ' + hh + ':' + mm,
+            label: hh + ':' + mm,
+            price: roundStep >= 100 ? Math.round(rawVal / roundStep) * roundStep : Number(rawVal.toFixed(2)),
+            isIntraday: true
+          });
+        }
+        return out;
+      }
+
+      function buildMarketEngine(dates, priceSeries, isSemi, seed) {
+        const rand = mulberry32(seed);
+        const n = dates.length;
+
+        const sma200Disp = new Array(n);
+        let sum200 = 0;
+        for (let i = 0; i < n; i++) {
+          sum200 += priceSeries[i];
+          if (i >= 200) sum200 -= priceSeries[i - 200];
+          const sma = sum200 / Math.min(i + 1, 200);
+          sma200Disp[i] = Number((((priceSeries[i] / sma) - 1) * 100).toFixed(2));
+        }
+
+        const rsi14 = new Array(n);
+        let avgGain = 0.55, avgLoss = 0.55;
+        for (let i = 0; i < n; i++) {
+          if (i === 0) { rsi14[i] = 48.0; continue; }
+          const diff = priceSeries[i] - priceSeries[i - 1];
+          const gain = diff > 0 ? diff : 0;
+          const loss = diff < 0 ? -diff : 0;
+          if (i <= 14) {
+            avgGain = ((avgGain * (i - 1)) + gain) / i;
+            avgLoss = ((avgLoss * (i - 1)) + loss) / i;
+          } else {
+            avgGain = (avgGain * 13 + gain) / 14;
+            avgLoss = (avgLoss * 13 + loss) / 14;
+          }
+          const rs = avgLoss === 0 ? 100 : avgGain / avgLoss;
+          rsi14[i] = Number((100 - 100 / (1 + rs)).toFixed(1));
+        }
+
+        const ret20 = new Array(n);
+        const rVol20 = new Array(n);
+        for (let i = 0; i < n; i++) {
+          const prev = i >= 20 ? priceSeries[i - 20] : priceSeries[0];
+          ret20[i] = ((priceSeries[i] / prev) - 1) * 100;
+          let sq = 0, cnt = 0;
+          for (let j = Math.max(1, i - 19); j <= i; j++) {
+            const r = (priceSeries[j] / priceSeries[j - 1]) - 1;
+            sq += r * r;
+            cnt++;
+          }
+          rVol20[i] = cnt > 0 ? Math.sqrt(sq / cnt) * Math.sqrt(252) * 100 : 18;
+        }
+
+        function interpMacro(ts, pts) {
+          if (ts <= pts[0][0]) return pts[0][1];
+          if (ts >= pts[pts.length - 1][0]) return pts[pts.length - 1][1];
+          for (let k = 0; k < pts.length - 1; k++) {
+            if (ts >= pts[k][0] && ts <= pts[k + 1][0]) {
+              const f = (ts - pts[k][0]) / (pts[k + 1][0] - pts[k][0]);
+              return pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f;
+            }
+          }
+          return pts[pts.length - 1][1];
+        }
+
+        const ysAnchors = [
+          ['2016-01-04', 1.20], ['2017-12-29', 0.52], ['2019-08-30', -0.04], ['2020-03-31', 0.45],
+          ['2021-03-31', 1.58], ['2022-04-01', -0.05], ['2022-12-30', -0.55], ['2023-07-03', -1.06],
+          ['2024-09-30', 0.15], ['2025-06-30', 0.48], ['2026-03-31', 0.22], ['2026-12-04', 0.36]
+        ].map(([d, v]) => [Date.parse(d + 'T00:00:00Z'), v]);
+
+        const dxyAnchors = [
+          ['2016-01-04', 98.8], ['2017-01-03', 103.2], ['2018-02-15', 88.6], ['2019-09-30', 99.4],
+          ['2020-03-20', 102.8], ['2021-01-06', 89.5], ['2022-09-28', 114.1], ['2023-07-14', 99.9],
+          ['2024-04-30', 106.2], ['2025-01-13', 109.6], ['2026-01-27', 95.77], ['2026-06-30', 100.4],
+          ['2026-11-10', 101.7], ['2026-12-04', 104.97]
+        ].map(([d, v]) => [Date.parse(d + 'T00:00:00Z'), v]);
+
+        const out = new Array(n);
+        let vxnS = isSemi ? 22 : 20, hyS = 4.1, pcS = 0.86, shS = 0.5;
+        for (let i = 0; i < n; i++) {
+          const ts = Date.parse(dates[i] + 'T00:00:00Z');
+          const dd = Math.max(0, -ret20[i]);
+          const rl = Math.max(0, ret20[i]);
+
+          const tVxn = clamp((isSemi ? 13.5 : 12.5) + rVol20[i] * (isSemi ? 0.48 : 0.58) + dd * (isSemi ? 0.85 : 1.15) - rl * 0.18 + (rand() - 0.5) * 2.0, 11.5, 78.0);
+          vxnS = vxnS * 0.78 + tVxn * 0.22;
+
+          const isCovid = dates[i] >= '2020-03-01' && dates[i] <= '2020-05-15';
+          const is2022 = dates[i] >= '2022-04-01' && dates[i] <= '2022-12-30';
+          const baseHy = isCovid ? 8.8 : (is2022 ? 5.1 : 3.45);
+          hyS = hyS * 0.88 + clamp(baseHy + dd * 0.11 - rl * 0.03 + (rand() - 0.5) * 0.22, 2.6, 10.9) * 0.12;
+
+          const bond20 = -ret20[i] * 0.12 + (rand() - 0.5) * 1.4;
+          shS = shS * 0.7 + clamp(ret20[i] - bond20, -32, 32) * 0.3;
+
+          pcS = pcS * 0.75 + clamp(0.85 + (vxnS - 20) * 0.014 - ret20[i] * 0.009 + (rand() - 0.5) * 0.08, 0.52, 1.52) * 0.25;
+
+          const ysVal = Number((interpMacro(ts, ysAnchors) + (rand() - 0.5) * 0.06).toFixed(2));
+          const dxyVal = i === n - 1 ? 104.97 : Number((interpMacro(ts, dxyAnchors) + (rand() - 0.5) * 0.45).toFixed(2));
+
+          const vxnVal = Number(vxnS.toFixed(2));
+          const hyVal = Number(hyS.toFixed(2));
+          const shVal = Number(shS.toFixed(2));
+          const pcVal = Number(pcS.toFixed(2));
+
+          const scores = [
+            clamp(100 - ((vxnVal - (isSemi ? 14 : 13)) / (isSemi ? 32 : 31)) * 100, 0, 100),
+            clamp(100 - ((hyVal - 2.8) / 4.7) * 100, 0, 100),
+            clamp(((shVal + (isSemi ? 18 : 12)) / (isSemi ? 36 : 24)) * 100, 0, 100),
+            clamp(100 - ((pcVal - 0.63) / 0.65) * 100, 0, 100),
+            clamp(((ysVal + 0.9) / 2.2) * 100, 0, 100),
+            clamp(100 - ((dxyVal - 91) / 21) * 100, 0, 100),
+            clamp(((sma200Disp[i] + (isSemi ? 28 : 18)) / (isSemi ? 62 : 38)) * 100, 0, 100),
+            clamp(((rsi14[i] - (isSemi ? 22 : 24)) / (isSemi ? 56 : 54)) * 100, 0, 100)
+          ];
+
+          let comp = 0;
+          for (let k = 0; k < 8; k++) comp += scores[k] * FIXED_WEIGHTS[k];
+
+          out[i] = {
+            date: dates[i],
+            label: dates[i].replace(/-/g, '.'),
+            raw: [vxnVal, hyVal, shVal, pcVal, ysVal, dxyVal, sma200Disp[i], rsi14[i]],
+            scores,
+            score: Number(clamp(comp, 0, 100).toFixed(1))
+          };
+        }
+        return out;
+      }
+
+      function buildUnifiedDataset() {
+        const dates = [];
+        const start = new Date('2016-01-04T00:00:00Z');
+        const end = new Date('2026-12-04T00:00:00Z');
+        for (let d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
+          const day = d.getUTCDay();
+          if (day === 0 || day === 6) continue;
+          dates.push(d.toISOString().slice(0, 10));
+        }
+
+        const qqq = interpolateSeries(dates, QQQ_MONTHLY, 20261205, 0.01, 1.0);
+        const soxx = interpolateSeries(dates, SOXX_ANCHORS, 10101, 0.01, 1.35);
+        const sec = interpolateSeries(dates, SEC_ANCHORS, 20202, 100, 1.35);
+        const hynix = interpolateSeries(dates, HYNIX_ANCHORS, 30303, 500, 1.45);
+
+        const semiComposite = dates.map((_, i) =>
+          0.50 * (soxx[i] / soxx[0]) * 100 +
+          0.25 * (sec[i] / sec[0]) * 100 +
+          0.25 * (hynix[i] / hynix[0]) * 100
+        );
+
+        const qqqDaily = buildMarketEngine(dates, qqq, false, 70001).map((row, i) => ({
+          ...row,
+          prices: { qqq: qqq[i] }
+        }));
+
+        const semiDaily = buildMarketEngine(dates, semiComposite, true, 80002).map((row, i) => ({
+          ...row,
+          prices: { soxx: soxx[i], sec: sec[i], hynix: hynix[i] }
+        }));
+
+        return {
+          qqq: {
+            daily: qqqDaily,
+            todayScore: qqqDaily[qqqDaily.length - 1].score,
+            intraday: { qqq: buildIntraday(INTRADAY_ANCHORS.qqq, 40400, 9 * 60 + 30, 16 * 60, 0.01) }
+          },
+          semi: {
+            daily: semiDaily,
+            todayScore: semiDaily[semiDaily.length - 1].score,
+            intraday: {
+              soxx: buildIntraday(INTRADAY_ANCHORS.soxx, 40401, 9 * 60 + 30, 16 * 60, 0.01),
+              sec: buildIntraday(INTRADAY_ANCHORS.sec, 40402, 9 * 60 + 5, 15 * 60 + 30, 100),
+              hynix: buildIntraday(INTRADAY_ANCHORS.hynix, 40403, 9 * 60 + 5, 15 * 60 + 30, 500)
+            }
+          }
+        };
+      }
+
+      const BENCH_META = {
+        qqq: {
+          name: 'QQQ',
+          legend: 'QQQ 가격 (좌측, USD)',
+          session: '2026.12.04 미국 정규장(09:30~16:00 EST)',
+          fmtAxis: (v, span) => '$' + (span < 20 ? v.toFixed(1) : Math.round(v)),
+          fmtTip: (v) => '$' + v.toFixed(2)
+        },
+        soxx: {
+          name: 'SOXX',
+          legend: 'SOXX 가격 (좌측, USD)',
+          session: '2026.12.04 미국 정규장(09:30~16:00 EST)',
+          fmtAxis: (v, span) => '$' + (span < 20 ? v.toFixed(1) : Math.round(v)),
+          fmtTip: (v) => '$' + v.toFixed(2)
+        },
+        sec: {
+          name: '삼성전자',
+          legend: '삼성전자 주가 (좌측, KRW)',
+          session: '2026.12.04 한국 정규장(09:05~15:30 KST)',
+          fmtAxis: (v) => Math.round(v / 1000) + '천',
+          fmtTip: (v) => Math.round(v).toLocaleString('ko-KR') + '원'
+        },
+        hynix: {
+          name: 'SK하이닉스',
+          legend: 'SK하이닉스 주가 (좌측, KRW)',
+          session: '2026.12.04 한국 정규장(09:05~15:30 KST)',
+          fmtAxis: (v) => (v >= 1000000 ? (v / 10000).toFixed(0) + '만' : Math.round(v / 1000) + '천'),
+          fmtTip: (v) => Math.round(v).toLocaleString('ko-KR') + '원'
+        }
+      };
+
+      let DATA = buildUnifiedDataset();
+      let TICKER_SNAPSHOT = {
+        latestDate: '2026.12.04 마감',
+        qqq: { price: '$654.41', change: '-2.64%' },
+        soxx: { price: '$137.60', change: '-6.59%' },
+        sec: { price: '188,800원', change: '-6.07%' },
+        hynix: { price: '1,253,000원', change: '-6.28%' }
+      };
+
+      const state = {
+        market: 'qqq',      // 'qqq' | 'semi'
+        semiBench: 'soxx',  // 'soxx' | 'sec' | 'hynix'
+        activeTab: 'home',  // 'home' | 'chart' | 'indicators' | 'news'
+        timeframe: '1d',
+        viewStart: 0,
+        viewEnd: 1,
+        series: [],
+        newsFilter: 'all',
+        expandedNewsId: null,
+        hoverIndex: -1
+      };
+
+      function getCurrentBench() {
+        return state.market === 'qqq' ? 'qqq' : state.semiBench;
+      }
+
+      /* =========================================================
+         4. Upgraded Market Pulse Content (Briefing + D-Day + Debate)
+         ========================================================= */
+      const PULSE_CONTENT = {
+        qqq: {
+          briefingTitle: '오늘의 나스닥 3초 시황 브리핑',
+          mood: '공포 우세 · 악재 3 / 반등재료 1',
+          lines: [
+            { color: '#3182F6', text: '12월 9일 FOMC 25bp 금리 인상(96% 반영) 경계감에 QQQ가 $654.41(-2.64%)로 밀리며 공포 구간을 유지했습니다.' },
+            { color: '#3182F6', text: '달러 인덱스(104.97)와 미 국채 10년물 5% 돌파가 기술주 밸류에이션과 안전자산 선호도 점수를 낮췄습니다.' },
+            { color: '#F04452', text: '다만 52주 고점($762.86) 대비 14% 조정으로 RSI·200일 이격도가 분할 매수 구간에 근접했습니다.' }
+          ],
+          catalysts: [
+            { dday: 'D-4', urgent: true, date: '12.09 (수)', event: 'FOMC 금리 결정·점도표', hint: '25bp 인상 유력 · 2027 금리 경로 주목' },
+            { dday: 'D-6', urgent: false, date: '12.11 (금)', event: '미 11월 CPI 물가 발표', hint: '근원 물가 둔화 시 기술주 반등 촉매' },
+            { dday: 'D-12', urgent: false, date: '12.17 (목)', event: '빅테크 AI 가이던스 점검', hint: 'AI 수익화 입증 여부가 연말 랠리 관건' }
+          ],
+          filters: [
+            { id: 'all', label: '전체' },
+            { id: 'fear', label: '공포 자극' },
+            { id: 'greed', label: '반등 재료' }
+          ],
+          news: [
+            {
+              id: 'q1',
+              impact: 'fear',
+              impactText: '공포 자극 ▼',
+              linkedInd: '장단기 금리차 · VXN',
+              source: 'Reuters · Kalshi · 12.04',
+              title: '12월 FOMC 25bp 인상 96% 반영… 2027년 점도표 상향 여부 촉각',
+              bull: '인상이 이미 가격에 선반영돼, 회의 직후 불확실성 해소 랠리가 나올 수 있습니다.',
+              bear: '점도표가 추가 긴축을 시사하면 나스닥 성장주 할인율 부담이 장기화됩니다.'
+            },
+            {
+              id: 'q2',
+              impact: 'fear',
+              impactText: '공포 자극 ▼',
+              linkedInd: '미국 달러 인덱스(DXY)',
+              source: 'Trading Economics · 12.03',
+              title: '달러 인덱스 104.97 돌파 근접… 미 국채 10년물 금리 5% 상회',
+              bull: '고금리에 따른 경기 냉각 신호가 쌓이면 강달러 피크아웃(고점 통과) 가능성이 커집니다.',
+              bear: '강달러는 글로벌 매출 비중이 큰 미국 빅테크의 환차손과 유동성 위축을 동반합니다.'
+            },
+            {
+              id: 'q3',
+              impact: 'fear',
+              impactText: '변동성 확대',
+              linkedInd: '안전자산 선호도 · 풋/콜',
+              source: 'US BLS · 12.04',
+              title: '미 11월 비농업 고용 6,000명 감소… 실업률 4.0%로 소폭 하락',
+              bull: '고용 둔화가 확인되면 연준의 50bp 빅스텝 우려가 수그러듭니다.',
+              bear: '고용은 식는데 물가(근원 PCE 3.3%)가 높아 스태그플레이션 우려를 자극합니다.'
+            },
+            {
+              id: 'q4',
+              impact: 'greed',
+              impactText: '분할매수 신호 ▲',
+              linkedInd: '200일 이격도 · RSI',
+              source: 'Invesco QQQ Outlook · 12.02',
+              title: 'AI 인프라 대규모 투자, ‘수익화 입증’ 기업 중심 옥석 가리기',
+              bull: '고점 대비 14% 조정으로 우량 AI 플랫폼·클라우드 기업을 저가에 분할 매수할 기회입니다.',
+              bear: '수익화가 지연되는 소프트웨어·하드웨어 종목은 추가 밸류에이션 조정이 남았습니다.'
+            }
+          ]
+        },
+        semi: {
+          briefingTitle: '오늘의 한·미 반도체 3초 시황 브리핑',
+          mood: '깊은 공포 · 악재 3 / 저평가 매력 1',
+          lines: [
+            { color: '#3182F6', text: '미국 SOXX(-6.59%), 삼성전자(-6.07%), SK하이닉스(-6.28%)가 동반 급락하며 반도체 지수가 20점대 공포 구간으로 내려왔습니다.' },
+            { color: '#3182F6', text: '엔비디아 수출통제 강화와 세레브라스 S램 동맹 소식이 단기 HBM·GPU 성장률 우려를 키웠습니다.' },
+            { color: '#F04452', text: '선행 PER이 역사적 하단권에 진입해, 증권가에서는 악재 선반영 이후 중장기 분할 매수 구간으로 주목하고 있습니다.' }
+          ],
+          catalysts: [
+            { dday: 'D-4', urgent: true, date: '12.09 (수)', event: 'FOMC 금리 결정', hint: '고금리·강달러 진정 시 외국인 수급 반전' },
+            { dday: 'D-9', urgent: false, date: '12.14 (월)', event: '한국 12월 반도체 수출 잠정치', hint: 'HBM·메모리 수출 단가 유지 여부 확인' },
+            { dday: 'D-15', urgent: false, date: '12.20 (일)', event: '빅테크 ASIC·HBM 계약 점검', hint: '구글·아마존 맞춤형 칩 수주 모멘텀' }
+          ],
+          filters: [
+            { id: 'all', label: '전체' },
+            { id: 'kr', label: '한국 반도체' },
+            { id: 'fear', label: '공포 자극' },
+            { id: 'greed', label: '반등 재료' }
+          ],
+          news: [
+            {
+              id: 's1',
+              cat: 'kr',
+              impact: 'fear',
+              impactText: '공포 자극 ▼',
+              linkedInd: 'RSI · 200일 이격도',
+              source: '한국경제 · 이데일리 · 12.04',
+              title: '삼성전자 188,800원(-6.07%)·SK하이닉스 1,253,000원(-6.28%) 동반 급락',
+              bull: '단기 투매로 기술적 과매도 구간에 진입해 분할 매수 가격 메리트가 커졌습니다.',
+              bear: '외국인·기관의 동반 매도세가 진정될 때까지 변동성 장세가 이어질 수 있습니다.'
+            },
+            {
+              id: 's2',
+              cat: 'kr',
+              impact: 'fear',
+              impactText: '공포 자극 ▼',
+              linkedInd: '안전자산 선호도 · VXN',
+              source: '뉴시스 · 12.02',
+              title: '엔비디아·세레브라스 동맹… 삼성전자·SK하이닉스 ‘HBM 독주’ 변수 되나',
+              bull: '대규모 학습·범용 AI 서버에서는 여전히 HBM의 용량·가성비 우위가 압도적입니다.',
+              bear: '초고속 추론 영역에서 S램 기반 칩 비중이 늘면 중장기 HBM 가격 협상력이 약해질 수 있습니다.'
+            },
+            {
+              id: 's3',
+              cat: 'kr',
+              impact: 'fear',
+              impactText: '공포 자극 ▼',
+              linkedInd: '풋/콜 비율 · DXY',
+              source: '비즈니스포스트 · 12.03',
+              title: '엔비디아 수출통제에 2027 GPU 출하 둔화 전망… 빅테크 ASIC용 HBM 수주전',
+              bull: '구글·아마존 등 빅테크 자체 AI 칩(ASIC) 확대가 한국 HBM의 신규 수요처로 작용합니다.',
+              bear: '동남아·브라질 우회 수출 규제 강화가 단기 GPU 출하량 눈높이(18.2%→11.7%)를 낮췄습니다.'
+            },
+            {
+              id: 's4',
+              cat: 'kr',
+              impact: 'greed',
+              impactText: '저평가 매력 ▲',
+              linkedInd: '200일 이격도 · RSI',
+              source: '세계일보 · 12.05',
+              title: '증권가 “악재 선반영”… 삼성전자·SK하이닉스 밸류에이션 하단 지지 주목',
+              bull: '52주 고점 대비 큰 폭의 조정으로 실적 대비 저평가 매력이 극대화되었습니다.',
+              bear: '미국 SOXX($137.60)와 연동된 외국인 수급 회복이 확인되어야 추세 전환이 가능합니다.'
+            }
+          ]
+        }
+      };
+
+      /* =========================================================
+         5. Render Top Tickers, Hero, Fixed 8 Indicators, Pulse
+         ========================================================= */
+      function renderMarketPills() {
+        document.getElementById('pillScoreQqq').textContent = DATA.qqq.todayScore.toFixed(1);
+        document.getElementById('pillScoreSemi').textContent = DATA.semi.todayScore.toFixed(1);
+      }
+
+      function changeColor(chgStr) {
+        return String(chgStr).startsWith('+') ? '#F04452' : '#3182F6';
+      }
+
+      function renderTickers() {
+        const container = document.getElementById('secTickers');
+        if (state.market === 'qqq') {
+          container.className = 'ticker-strip single';
+          container.innerHTML = `
+            <div class="mini-ticker-card selected">
+              <div class="mt-head">
+                <span class="mt-name" style="font-size:14px;color:#191F28;">Invesco QQQ Trust</span>
+                <span class="mt-flag">NASDAQ ETF</span>
+              </div>
+              <div class="mt-price-row tabular-nums">
+                <span class="mt-price">${TICKER_SNAPSHOT.qqq.price}</span>
+                <span class="mt-change" style="color:${changeColor(TICKER_SNAPSHOT.qqq.change)};">${TICKER_SNAPSHOT.qqq.change}</span>
+              </div>
+            </div>
+          `;
+        } else {
+          container.className = 'ticker-strip';
+          const items = [
+            { id: 'soxx', name: '미국 SOXX', flag: 'US ETF', price: TICKER_SNAPSHOT.soxx.price, chg: TICKER_SNAPSHOT.soxx.change },
+            { id: 'sec', name: '삼성전자', flag: 'KRX', price: TICKER_SNAPSHOT.sec.price, chg: TICKER_SNAPSHOT.sec.change },
+            { id: 'hynix', name: 'SK하이닉스', flag: 'KRX', price: TICKER_SNAPSHOT.hynix.price, chg: TICKER_SNAPSHOT.hynix.change }
+          ];
+          container.innerHTML = items.map(it => `
+            <button type="button" class="mini-ticker-card ${state.semiBench === it.id ? 'selected' : ''}" data-bench="${it.id}">
+              <div class="mt-head">
+                <span class="mt-name">${it.name}</span>
+                <span class="mt-flag">${it.flag}</span>
+              </div>
+              <div class="mt-price tabular-nums">${it.price}</div>
+              <div class="mt-change tabular-nums" style="color:${changeColor(it.chg)};">${it.chg}</div>
+            </button>
+          `).join('');
+        }
+      }
+
+      function renderHeroUI() {
+        const mData = DATA[state.market];
+        const score = mData.todayScore;
+        const grade = getGrade(score);
+
+        document.getElementById('heroTitleLabel').textContent =
+          state.market === 'qqq' ? '나스닥(QQQ) 종합 점수' : '글로벌·한국 반도체 종합 점수';
+
+        const scoreEl = document.getElementById('heroScore');
+        const badgeEl = document.getElementById('heroGradeBadge');
+        const thumbEl = document.getElementById('spectrumThumb');
+
+        scoreEl.textContent = score.toFixed(1);
+        scoreEl.style.color = grade.color;
+        thumbEl.style.left = `${clamp(score, 0, 100)}%`;
+        thumbEl.style.borderColor = grade.color;
+
+        badgeEl.style.backgroundColor = grade.bg;
+        badgeEl.style.color = grade.color;
+        document.getElementById('heroGradeText').textContent = `${grade.label} · ${grade.action}`;
+
+        document.querySelectorAll('#tierGrid .tier-item').forEach(el => {
+          const t = Number(el.dataset.tier);
+          const isActive = t === grade.tier;
+          el.classList.toggle('active', isActive);
+          el.style.borderColor = isActive ? grade.color : 'transparent';
+        });
+
+        const daily = mData.daily;
+        const n = daily.length;
+        const setDelta = (elId, lookback) => {
+          const el = document.getElementById(elId);
+          const prev = daily[n - 1 - lookback].score;
+          const diff = score - prev;
+          const sign = diff > 0 ? '+' : '';
+          el.textContent = `${prev.toFixed(1)} (${sign}${diff.toFixed(1)})`;
+          el.style.color = diff > 0.05 ? '#F04452' : (diff < -0.05 ? '#3182F6' : '#4E5968');
+        };
+        setDelta('delta1d', 1);
+        setDelta('delta1w', 5);
+        setDelta('delta1m', 21);
+      }
+
+      function renderFixedIndicators() {
+        const grid = document.getElementById('indicatorGrid');
+        const mData = DATA[state.market];
+        const latest = mData.daily[mData.daily.length - 1];
+        const metas = INDICATOR_META[state.market];
+
+        document.getElementById('indSectionTitle').textContent =
+          state.market === 'qqq' ? 'QQQ 구성 지표 (8개 고정)' : '반도체 구성 지표 (8개 고정)';
+
+        grid.innerHTML = metas.map((meta, idx) => {
+          const subScore = latest.scores[idx];
+          const contrib = subScore * FIXED_WEIGHTS[idx];
+          const g = getGrade(subScore);
+          return `
+            <div class="ind-card">
+              <div class="ind-top">
+                <div>
+                  <div class="ind-name">${meta.name}</div>
+                  <div class="ind-desc">${meta.desc}</div>
+                </div>
+                <span class="ind-weight-pill tabular-nums">비중 ${FIXED_PCTS[idx]}</span>
+              </div>
+              <div class="ind-metrics tabular-nums">
+                <span class="ind-raw">${meta.fmt(latest.raw[idx])}</span>
+                <span class="ind-score-group">
+                  <span class="ind-contrib">기여 ${contrib.toFixed(1)}점</span>
+                  <span class="ind-score-pill" style="background:${g.bg};color:${g.color};">${subScore.toFixed(0)}점</span>
+                </span>
+              </div>
+              <div class="ind-bar-track">
+                <div class="ind-bar-fill" style="width:${clamp(subScore, 0, 100)}%;background:${scoreToStrokeColor(subScore)};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderPulseNews() {
+        const content = PULSE_CONTENT[state.market];
+        document.getElementById('briefingTitle').textContent = content.briefingTitle;
+        document.getElementById('briefingMood').textContent = content.mood;
+
+        document.getElementById('briefingLines').innerHTML = content.lines.map(l => `
+          <div class="briefing-line">
+            <span class="b-dot" style="background:${l.color};"></span>
+            <span>${l.text}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('catalystStrip').innerHTML = content.catalysts.map(c => `
+          <div class="catalyst-card">
+            <div class="cat-top tabular-nums">
+              <span class="dday-badge ${c.urgent ? 'urgent' : ''}">${c.dday}</span>
+              <span class="cat-date">${c.date}</span>
+            </div>
+            <div class="cat-event">${c.event}</div>
+            <div class="cat-hint">${c.hint}</div>
+          </div>
+        `).join('');
+
+        document.getElementById('newsFilters').innerHTML = content.filters.map(f => `
+          <button type="button" class="filter-chip ${state.newsFilter === f.id ? 'active' : ''}" data-filter="${f.id}">${f.label}</button>
+        `).join('');
+
+        const filtered = content.news.filter(item => {
+          if (state.newsFilter === 'all') return true;
+          if (state.newsFilter === 'kr') return item.cat === 'kr';
+          return item.impact === state.newsFilter;
+        });
+
+        document.getElementById('newsList').innerHTML = filtered.map(item => {
+          const isExp = state.expandedNewsId === item.id;
+          return `
+            <article class="news-card ${isExp ? 'expanded' : ''}" data-id="${item.id}">
+              <div class="news-top-tags">
+                <div class="tag-left">
+                  <span class="impact-pill ${item.impact}">${item.impactText}</span>
+                  <span class="ind-link-tag">${item.linkedInd}</span>
+                </div>
+                <span class="news-source tabular-nums">${item.source}</span>
+              </div>
+              <div class="news-title">${item.title}</div>
+              <div class="debate-box">
+                <div class="debate-row"><span class="debate-label-bull">긍정 시각</span>${item.bull}</div>
+                <div class="debate-row"><span class="debate-label-bear">우려 시각</span>${item.bear}</div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      /* =========================================================
+         6. Dual-Y HiDPI Chart Engine + Samsung Controls
+         ========================================================= */
+      const canvas = document.getElementById('dualChart');
+      const ctx = canvas.getContext('2d');
+      const stage = document.getElementById('chartStage');
+      const tooltipEl = document.getElementById('chartTooltip');
+
+      const EVENTS = [
+        { date: '2020-03-23', text: '코로나 폭락' },
+        { date: '2022-10-14', text: '금리인상 저점' },
+        { date: '2026-06-30', text: 'AI 랠리 고점' }
+      ];
+
+      function rebuildSeries(resetZoom) {
+        const bm = getCurrentBench();
+        const meta = BENCH_META[bm];
+        const mData = DATA[state.market];
+
+        document.getElementById('benchSwitcher').classList.toggle('view-hidden', state.market !== 'semi');
+        document.getElementById('chartTitleText').textContent =
+          `${meta.name} × ${state.market === 'qqq' ? '나스닥' : '반도체'} 공포·탐욕 추이`;
+        document.getElementById('legendPriceLabel').textContent = meta.legend;
+        document.getElementById('intradayNoticeText').textContent =
+          `5분봉 모드 · ${meta.session} ${meta.name} 세부 흐름을 표시하며, 종합 점수는 당일 확정값(${mData.todayScore.toFixed(1)})으로 수평 유지됩니다.`;
+
+        const daily = mData.daily;
+        if (state.timeframe === '5m') {
+          state.series = mData.intraday[bm].map(pt => ({
+            date: pt.date,
+            label: pt.label,
+            price: pt.price,
+            score: mData.todayScore,
+            isIntraday: true
+          }));
+        } else if (state.timeframe === '1d') {
+          state.series = daily.map(d => ({
+            date: d.date,
+            label: d.label,
+            price: d.prices[bm],
+            score: d.score
+          }));
+        } else {
+          const buckets = new Map();
+          for (let i = 0; i < daily.length; i++) {
+            const d = daily[i];
+            let key;
+            if (state.timeframe === '1w') {
+              const dt = new Date(d.date + 'T00:00:00Z');
+              const day = dt.getUTCDay() || 7;
+              dt.setUTCDate(dt.getUTCDate() - day + 1);
+              key = dt.toISOString().slice(0, 10);
+            } else if (state.timeframe === '1M') {
+              key = d.date.slice(0, 7);
+            } else {
+              key = d.date.slice(0, 4);
+            }
+            buckets.set(key, {
+              date: d.date,
+              label: state.timeframe === '1Y' ? d.date.slice(0, 4) + '년' : (state.timeframe === '1M' ? d.date.slice(0, 7).replace('-', '.') : d.label),
+              price: d.prices[bm],
+              score: d.score
+            });
+          }
+          state.series = Array.from(buckets.values());
+        }
+
+        if (resetZoom) {
+          state.viewStart = 0;
+          state.viewEnd = Math.max(1, state.series.length - 1);
+        }
+        document.getElementById('intradayNotice').classList.toggle('visible', state.timeframe === '5m');
+        drawChart();
+      }
+
+      function getChartLayout(w, h) {
+        const isSmall = w < 520;
+        return {
+          left: isSmall ? 48 : 58,
+          right: isSmall ? 34 : 44,
+          top: 22,
+          bottom: 28,
+          plotW: w - (isSmall ? 82 : 102),
+          plotH: h - 50
+        };
+      }
+
+      function drawChart() {
+        const rect = stage.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.floor(rect.width);
+        const h = Math.floor(rect.height);
+
+        if (canvas.width !== Math.floor(w * dpr) || canvas.height !== Math.floor(h * dpr)) {
+          canvas.width = Math.floor(w * dpr);
+          canvas.height = Math.floor(h * dpr);
+        }
+
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, w, h);
+
+        const data = state.series;
+        if (!data || data.length < 2) return;
+
+        const iStart = Math.max(0, Math.floor(state.viewStart));
+        const iEnd = Math.min(data.length - 1, Math.ceil(state.viewEnd));
+        const visibleCount = Math.max(1, iEnd - iStart);
+        const pad = getChartLayout(w, h);
+        const bMeta = BENCH_META[getCurrentBench()];
+        const todayScore = DATA[state.market].todayScore;
+
+        document.getElementById('chartRangeLabel').textContent =
+          `${data[iStart].label} ~ ${data[iEnd].label}`;
+
+        let minP = Infinity, maxP = -Infinity;
+        for (let i = iStart; i <= iEnd; i++) {
+          if (data[i].price < minP) minP = data[i].price;
+          if (data[i].price > maxP) maxP = data[i].price;
+        }
+        const pSpan = Math.max(1, maxP - minP);
+        const pLo = Math.max(0, minP - pSpan * 0.1);
+        const pHi = maxP + pSpan * 0.1;
+
+        const xOf = (idx) => pad.left + ((idx - state.viewStart) / Math.max(1, state.viewEnd - state.viewStart)) * pad.plotW;
+        const yPrice = (val) => pad.top + (1 - (val - pLo) / (pHi - pLo)) * pad.plotH;
+        const yScore = (val) => pad.top + (1 - clamp(val, 0, 100) / 100) * pad.plotH;
+
+        ctx.save();
+        ctx.font = '600 11px Inter, sans-serif';
+        [0, 20, 40, 60, 80, 100].forEach(tick => {
+          const y = Math.round(yScore(tick)) + 0.5;
+          ctx.beginPath();
+          ctx.strokeStyle = (tick === 20 || tick === 80) ? 'rgba(229, 232, 235, 0.95)' : 'rgba(242, 244, 246, 0.95)';
+          ctx.setLineDash(tick === 20 || tick === 80 ? [4, 4] : []);
+          ctx.lineWidth = 1;
+          ctx.moveTo(pad.left, y);
+          ctx.lineTo(w - pad.right, y);
+          ctx.stroke();
+
+          ctx.fillStyle = tick <= 20 ? '#3182F6' : (tick >= 80 ? '#F04452' : '#8B95A1');
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(tick), w - pad.right + 7, y);
+
+          const pVal = pLo + (tick / 100) * (pHi - pLo);
+          ctx.fillStyle = '#8B95A1';
+          ctx.textAlign = 'right';
+          ctx.fillText(bMeta.fmtAxis(pVal, pSpan), pad.left - 7, y);
+        });
+        ctx.restore();
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(pad.left, pad.top - 4, pad.plotW, pad.plotH + 8);
+        ctx.clip();
+
+        if (state.timeframe !== '5m' && state.timeframe !== '1Y') {
+          EVENTS.forEach(ev => {
+            let bestIdx = -1;
+            for (let i = iStart; i <= iEnd; i++) {
+              if (data[i].date >= ev.date) { bestIdx = i; break; }
+            }
+            if (bestIdx >= iStart && bestIdx <= iEnd) {
+              const ex = xOf(bestIdx);
+              ctx.save();
+              ctx.beginPath();
+              ctx.setLineDash([3, 3]);
+              ctx.strokeStyle = 'rgba(139, 149, 161, 0.35)';
+              ctx.lineWidth = 1;
+              ctx.moveTo(ex, pad.top);
+              ctx.lineTo(ex, pad.top + pad.plotH);
+              ctx.stroke();
+
+              ctx.setLineDash([]);
+              ctx.font = '600 10px Inter, sans-serif';
+              const tw = ctx.measureText(ev.text).width + 10;
+              const bx = clamp(ex - tw / 2, pad.left + 4, w - pad.right - tw - 4);
+              ctx.fillStyle = 'rgba(242, 244, 246, 0.92)';
+              roundRect(ctx, bx, pad.top + 2, tw, 18, 6);
+              ctx.fill();
+              ctx.fillStyle = '#6B7684';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(ev.text, bx + tw / 2, pad.top + 11);
+              ctx.restore();
+            }
+          });
+        }
+
+        const step = Math.max(1, Math.floor(visibleCount / 420));
+        ctx.beginPath();
+        let firstX = null, lastX = null;
+        for (let i = iStart; i <= iEnd; i += step) {
+          const x = xOf(i);
+          const y = yPrice(data[i].price);
+          if (firstX === null) { ctx.moveTo(x, y); firstX = x; }
+          else ctx.lineTo(x, y);
+          lastX = x;
+        }
+        if ((iEnd - iStart) % step !== 0) {
+          lastX = xOf(iEnd);
+          ctx.lineTo(lastX, yPrice(data[iEnd].price));
+        }
+        if (firstX !== null && lastX !== null) {
+          ctx.save();
+          ctx.lineTo(lastX, pad.top + pad.plotH);
+          ctx.lineTo(firstX, pad.top + pad.plotH);
+          ctx.closePath();
+          const areaGrad = ctx.createLinearGradient(0, pad.top, 0, pad.top + pad.plotH);
+          areaGrad.addColorStop(0, 'rgba(139, 149, 161, 0.16)');
+          areaGrad.addColorStop(1, 'rgba(139, 149, 161, 0.01)');
+          ctx.fillStyle = areaGrad;
+          ctx.fill();
+          ctx.restore();
+        }
+
+        ctx.beginPath();
+        for (let i = iStart; i <= iEnd; i += step) {
+          const x = xOf(i);
+          const y = yPrice(data[i].price);
+          if (i === iStart) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        if ((iEnd - iStart) % step !== 0) {
+          ctx.lineTo(xOf(iEnd), yPrice(data[iEnd].price));
+        }
+        ctx.strokeStyle = '#9CA3AF';
+        ctx.lineWidth = state.timeframe === '5m' ? 2.2 : 1.6;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        if (state.timeframe === '5m') {
+          const sy = yScore(todayScore);
+          const col = scoreToStrokeColor(todayScore);
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([6, 4]);
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 2.4;
+          ctx.moveTo(pad.left, sy);
+          ctx.lineTo(w - pad.right, sy);
+          ctx.stroke();
+
+          const tag = `일간 확정 ${todayScore.toFixed(1)}`;
+          ctx.setLineDash([]);
+          ctx.font = '700 11px Inter, sans-serif';
+          const tw = ctx.measureText(tag).width + 14;
+          const ty = clamp(sy - 24, pad.top + 4, pad.top + pad.plotH - 24);
+          ctx.fillStyle = col;
+          roundRect(ctx, w - pad.right - tw - 6, ty, tw, 20, 8);
+          ctx.fill();
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(tag, w - pad.right - tw / 2 - 6, ty + 10);
+          ctx.restore();
+        } else {
+          ctx.lineWidth = 2.3;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          let prevIdx = iStart;
+          for (let i = iStart + step; i <= iEnd; i += step) {
+            const s0 = data[prevIdx].score;
+            const s1 = data[i].score;
+            ctx.beginPath();
+            ctx.strokeStyle = scoreToStrokeColor((s0 + s1) / 2);
+            ctx.moveTo(xOf(prevIdx), yScore(s0));
+            ctx.lineTo(xOf(i), yScore(s1));
+            ctx.stroke();
+            prevIdx = i;
+          }
+          if (prevIdx < iEnd) {
+            ctx.beginPath();
+            ctx.strokeStyle = scoreToStrokeColor((data[prevIdx].score + data[iEnd].score) / 2);
+            ctx.moveTo(xOf(prevIdx), yScore(data[prevIdx].score));
+            ctx.lineTo(xOf(iEnd), yScore(data[iEnd].score));
+            ctx.stroke();
+          }
+        }
+
+        if (state.hoverIndex >= iStart && state.hoverIndex <= iEnd) {
+          const pt = data[state.hoverIndex];
+          const hx = xOf(state.hoverIndex);
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([3, 3]);
+          ctx.strokeStyle = 'rgba(25, 31, 40, 0.35)';
+          ctx.lineWidth = 1;
+          ctx.moveTo(hx, pad.top);
+          ctx.lineTo(hx, pad.top + pad.plotH);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          const py = yPrice(pt.price);
+          ctx.beginPath();
+          ctx.arc(hx, py, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.lineWidth = 2.2;
+          ctx.strokeStyle = '#6B7684';
+          ctx.stroke();
+
+          const sy = yScore(pt.score);
+          ctx.beginPath();
+          ctx.arc(hx, sy, 5.5, 0, Math.PI * 2);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fill();
+          ctx.lineWidth = 2.8;
+          ctx.strokeStyle = scoreToStrokeColor(pt.score);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        ctx.restore();
+
+        ctx.save();
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillStyle = '#8B95A1';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        const labelSlots = w < 520 ? 4 : 6;
+        for (let s = 0; s < labelSlots; s++) {
+          const frac = labelSlots === 1 ? 0.5 : s / (labelSlots - 1);
+          const idx = Math.round(iStart + frac * (iEnd - iStart));
+          const x = clamp(xOf(idx), pad.left + 26, w - pad.right - 26);
+          const rawLabel = data[idx].label;
+          const shortLabel = state.timeframe === '5m' || state.timeframe === '1Y'
+            ? rawLabel
+            : (visibleCount > 450 ? rawLabel.slice(0, 7) : rawLabel);
+          ctx.fillText(shortLabel, x, pad.top + pad.plotH + 9);
+        }
+        ctx.restore();
+      }
+
+      function roundRect(c, x, y, width, height, radius) {
+        c.beginPath();
+        c.moveTo(x + radius, y);
+        c.lineTo(x + width - radius, y);
+        c.quadraticCurveTo(x + width, y, x + width, y + radius);
+        c.lineTo(x + width, y + height - radius);
+        c.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        c.lineTo(x + radius, y + height);
+        c.quadraticCurveTo(x, y + height, x, y + height - radius);
+        c.lineTo(x, y + radius);
+        c.quadraticCurveTo(x, y, x + radius, y);
+        c.closePath();
+      }
+
+      function zoomAround(factor, anchorFraction) {
+        const len = state.series.length;
+        if (len < 3) return;
+        const span = state.viewEnd - state.viewStart;
+        const minSpan = Math.min(len - 1, state.timeframe === '1Y' ? 3 : 12);
+        const newSpan = clamp(span * factor, minSpan, len - 1);
+        const anchorIdx = state.viewStart + span * anchorFraction;
+        let ns = anchorIdx - newSpan * anchorFraction;
+        let ne = ns + newSpan;
+        if (ns < 0) { ne -= ns; ns = 0; }
+        if (ne > len - 1) { ns -= (ne - (len - 1)); ne = len - 1; }
+        state.viewStart = Math.max(0, ns);
+        state.viewEnd = Math.min(len - 1, ne);
+        drawChart();
+      }
+
+      function panByPixels(dx) {
+        const rect = stage.getBoundingClientRect();
+        const pad = getChartLayout(rect.width, rect.height);
+        const span = state.viewEnd - state.viewStart;
+        const deltaIdx = -(dx / Math.max(1, pad.plotW)) * span;
+        let ns = state.viewStart + deltaIdx;
+        let ne = state.viewEnd + deltaIdx;
+        const maxIdx = state.series.length - 1;
+        if (ns < 0) { ne -= ns; ns = 0; }
+        if (ne > maxIdx) { ns -= (ne - maxIdx); ne = maxIdx; }
+        state.viewStart = Math.max(0, ns);
+        state.viewEnd = Math.min(maxIdx, ne);
+        drawChart();
+      }
+
+      function updateHoverFromClientX(clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const pad = getChartLayout(rect.width, rect.height);
+        if (x < pad.left || x > rect.width - pad.right) { hideTooltip(); return; }
+        const frac = (x - pad.left) / Math.max(1, pad.plotW);
+        const idx = clamp(Math.round(state.viewStart + frac * (state.viewEnd - state.viewStart)), 0, state.series.length - 1);
+        state.hoverIndex = idx;
+        const pt = state.series[idx];
+        const g = getGrade(pt.score);
+        const bMeta = BENCH_META[getCurrentBench()];
+
+        tooltipEl.innerHTML = `
+          <div class="tt-date">${pt.date}</div>
+          <div class="tt-row">
+            <span class="tt-label">${bMeta.name}</span>
+            <span class="tt-val">${bMeta.fmtTip(pt.price)}</span>
+          </div>
+          <div class="tt-row">
+            <span class="tt-label">공포·탐욕</span>
+            <span class="tt-val" style="color:${g.color === '#4E5968' ? '#D1D6DB' : g.color};">${pt.score.toFixed(1)}점</span>
+          </div>
+          <div class="tt-badge">
+            <span style="color:${g.color === '#4E5968' ? '#E5E8EB' : g.color};">${g.label}</span>
+            <span style="color:#B0B8C1;font-weight:500;">${g.action}</span>
+          </div>
+        `;
+        const ttW = 185;
+        const leftPos = (x + ttW + 16 < rect.width) ? (x + 12) : Math.max(8, x - ttW - 12);
+        const topPos = clamp((clientY - rect.top) - 55, 10, rect.height - 115);
+        tooltipEl.style.left = leftPos + 'px';
+        tooltipEl.style.top = topPos + 'px';
+        tooltipEl.classList.add('visible');
+        drawChart();
+      }
+
+      function hideTooltip() {
+        if (state.hoverIndex !== -1) {
+          state.hoverIndex = -1;
+          tooltipEl.classList.remove('visible');
+          drawChart();
+        }
+      }
+
+      /* =========================================================
+         7. Event Bindings (Market Switcher, Tabs, Chart, News)
+         ========================================================= */
+      function switchMarket(market) {
+        state.market = market;
+        state.newsFilter = 'all';
+        state.expandedNewsId = null;
+        document.querySelectorAll('.market-btn').forEach(b => b.classList.toggle('active', b.dataset.market === market));
+        hideTooltip();
+        renderTickers();
+        renderHeroUI();
+        renderFixedIndicators();
+        renderPulseNews();
+        rebuildSeries(false);
+      }
+
+      document.querySelectorAll('.market-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchMarket(btn.dataset.market));
+      });
+
+      function selectSemiBench(bm) {
+        state.semiBench = bm;
+        document.querySelectorAll('.bench-btn').forEach(b => b.classList.toggle('active', b.dataset.bench === bm));
+        renderTickers();
+        hideTooltip();
+        rebuildSeries(false);
+      }
+
+      document.querySelectorAll('.bench-btn').forEach(btn => {
+        btn.addEventListener('click', () => selectSemiBench(btn.dataset.bench));
+      });
+
+      document.getElementById('secTickers').addEventListener('click', (e) => {
+        const card = e.target.closest('.mini-ticker-card');
+        if (!card || !card.dataset.bench) return;
+        selectSemiBench(card.dataset.bench);
+      });
+
+      document.getElementById('newsFilters').addEventListener('click', (e) => {
+        const chip = e.target.closest('.filter-chip');
+        if (!chip) return;
+        state.newsFilter = chip.dataset.filter;
+        renderPulseNews();
+      });
+
+      document.getElementById('newsList').addEventListener('click', (e) => {
+        const card = e.target.closest('.news-card');
+        if (!card) return;
+        const id = card.dataset.id;
+        state.expandedNewsId = state.expandedNewsId === id ? null : id;
+        renderPulseNews();
+      });
+
+      stage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const rect = stage.getBoundingClientRect();
+        const pad = getChartLayout(rect.width, rect.height);
+        const frac = clamp((e.clientX - rect.left - pad.left) / Math.max(1, pad.plotW), 0, 1);
+        zoomAround(e.deltaY > 0 ? 1.2 : 0.82, frac);
+      }, { passive: false });
+
+      let isDragging = false, lastX = 0;
+      stage.addEventListener('mousedown', (e) => { isDragging = true; lastX = e.clientX; });
+      window.addEventListener('mousemove', (e) => {
+        if (isDragging) {
+          const dx = e.clientX - lastX;
+          lastX = e.clientX;
+          panByPixels(dx);
+          hideTooltip();
+        }
+      });
+      window.addEventListener('mouseup', () => { isDragging = false; });
+      stage.addEventListener('mousemove', (e) => { if (!isDragging) updateHoverFromClientX(e.clientX, e.clientY); });
+      stage.addEventListener('mouseleave', () => { if (!isDragging) hideTooltip(); });
+
+      let touchMode = null, prevTouchX = 0, prevPinchDist = 0;
+      stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          touchMode = 'pan';
+          prevTouchX = e.touches[0].clientX;
+          updateHoverFromClientX(e.touches[0].clientX, e.touches[0].clientY);
+        } else if (e.touches.length === 2) {
+          touchMode = 'pinch';
+          hideTooltip();
+          prevPinchDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+        }
+      }, { passive: true });
+
+      stage.addEventListener('touchmove', (e) => {
+        if (touchMode === 'pan' && e.touches.length === 1) {
+          const dx = e.touches[0].clientX - prevTouchX;
+          prevTouchX = e.touches[0].clientX;
+          if (Math.abs(dx) > 1.5) { panByPixels(dx); hideTooltip(); }
+        } else if (touchMode === 'pinch' && e.touches.length === 2) {
+          e.preventDefault();
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          if (prevPinchDist > 10 && dist > 10) {
+            const rect = stage.getBoundingClientRect();
+            const pad = getChartLayout(rect.width, rect.height);
+            const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+            const frac = clamp((midX - rect.left - pad.left) / Math.max(1, pad.plotW), 0, 1);
+            zoomAround(prevPinchDist / dist, frac);
+          }
+          prevPinchDist = dist;
+        }
+      }, { passive: false });
+
+      stage.addEventListener('touchend', () => { touchMode = null; });
+
+      document.querySelectorAll('.tf-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.timeframe = btn.dataset.tf;
+          hideTooltip();
+          rebuildSeries(true);
+        });
+      });
+
+      document.getElementById('btnZoomIn').addEventListener('click', () => zoomAround(0.7, 0.5));
+      document.getElementById('btnZoomOut').addEventListener('click', () => zoomAround(1.42, 0.5));
+      document.getElementById('btnZoomReset').addEventListener('click', () => {
+        state.viewStart = 0;
+        state.viewEnd = Math.max(1, state.series.length - 1);
+        drawChart();
+      });
+
+      window.addEventListener('resize', () => drawChart());
+
+      function setActiveTab(tab) {
+        state.activeTab = tab;
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+        document.getElementById('secTickers').classList.toggle('view-hidden', tab !== 'home' && tab !== 'chart');
+        document.getElementById('secHero').classList.toggle('view-hidden', tab !== 'home');
+        document.getElementById('secChart').classList.toggle('view-hidden', tab !== 'home' && tab !== 'chart');
+        document.getElementById('secIndicators').classList.toggle('view-hidden', tab !== 'home' && tab !== 'indicators');
+        document.getElementById('secNews').classList.toggle('view-hidden', tab !== 'home' && tab !== 'news');
+
+        stage.classList.toggle('tall', tab === 'chart');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (tab === 'home' || tab === 'chart') {
+          requestAnimationFrame(() => drawChart());
+        }
+      }
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+      });
+
+      const installModal = document.getElementById('installModal');
+      document.getElementById('btnInstallApp').addEventListener('click', () => installModal.classList.add('open'));
+      document.getElementById('btnCloseModal').addEventListener('click', () => installModal.classList.remove('open'));
+      document.getElementById('btnModalOk').addEventListener('click', () => installModal.classList.remove('open'));
+      installModal.addEventListener('click', (e) => {
+        if (e.target === installModal) installModal.classList.remove('open');
+      });
+
+      async function loadExternalDataIfPresent() {
+        try {
+          if (window.location.protocol === 'file:' || window.location.protocol === 'about:' || window.location.protocol === 'data:') return;
+          const res = await fetch('./data.json', { cache: 'no-store' });
+          if (!res.ok) return;
+          const live = await res.json();
+          if (live && live.qqq && Array.isArray(live.qqq.daily) && live.qqq.daily.length > 50 && live.semi && Array.isArray(live.semi.daily)) {
+            DATA = {
+              qqq: {
+                daily: live.qqq.daily,
+                todayScore: live.qqq.todayScore,
+                intraday: (live.qqq.intraday && live.qqq.intraday.qqq && live.qqq.intraday.qqq.length > 2)
+                  ? live.qqq.intraday : DATA.qqq.intraday
+              },
+              semi: {
+                daily: live.semi.daily,
+                todayScore: live.semi.todayScore,
+                intraday: {
+                  soxx: (live.semi.intraday && live.semi.intraday.soxx && live.semi.intraday.soxx.length > 2) ? live.semi.intraday.soxx : DATA.semi.intraday.soxx,
+                  sec: (live.semi.intraday && live.semi.intraday.sec && live.semi.intraday.sec.length > 2) ? live.semi.intraday.sec : DATA.semi.intraday.sec,
+                  hynix: (live.semi.intraday && live.semi.intraday.hynix && live.semi.intraday.hynix.length > 2) ? live.semi.intraday.hynix : DATA.semi.intraday.hynix
+                }
+              }
+            };
+            if (live.tickers) {
+              TICKER_SNAPSHOT = {
+                latestDate: live.updatedAt ? `${live.updatedAt} 자동 갱신` : (live.latestDate || TICKER_SNAPSHOT.latestDate),
+                qqq: live.tickers.qqq || TICKER_SNAPSHOT.qqq,
+                soxx: live.tickers.soxx || TICKER_SNAPSHOT.soxx,
+                sec: live.tickers.sec || TICKER_SNAPSHOT.sec,
+                hynix: live.tickers.hynix || TICKER_SNAPSHOT.hynix
+              };
+            }
+            const dateEl = document.getElementById('heroDateLabel');
+            if (dateEl) dateEl.textContent = TICKER_SNAPSHOT.latestDate;
+            renderMarketPills();
+            renderTickers();
+            renderHeroUI();
+            renderFixedIndicators();
+            rebuildSeries(true);
+          }
+        } catch (err) {
+          // Offline or preview environment without data.json: keep built-in dataset
+        }
+      }
+
+      // Init
+      renderMarketPills();
+      renderTickers();
+      renderHeroUI();
+      renderFixedIndicators();
+      renderPulseNews();
+      rebuildSeries(true);
+      loadExternalDataIfPresent();
+    })();
+  </script>
+</body>
+</html>
