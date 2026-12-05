@@ -1310,28 +1310,614 @@
       color: var(--text-tertiary);
       padding: 4px 8px 8px;
     }
+  
+    /* Dark Mode Theme Variables */
+    body.dark {
+      --bg-page: #101012;
+      --bg-card: #17171C;
+      --bg-subtle: #202128;
+      --bg-chip: #25262E;
+      --border-light: #2C2D36;
+      --text-primary: #F2F4F6;
+      --text-secondary: #B0B8C1;
+      --text-tertiary: #7B8591;
+      --blue-soft: rgba(49, 130, 246, 0.18);
+      --red-soft: rgba(240, 68, 82, 0.18);
+      --shadow-card: 0 2px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    body.dark .top-header {
+      background: rgba(16, 16, 18, 0.92);
+      border-bottom-color: rgba(44, 45, 54, 0.9);
+    }
+
+    body.dark .market-switcher,
+    body.dark .primary-nav-tabs,
+    body.dark .comm-filter-bar {
+      background: #202128;
+    }
+
+    body.dark .market-btn.active,
+    body.dark .primary-tab-btn.active,
+    body.dark .comm-filter-btn.active,
+    body.dark .tf-btn.active,
+    body.dark .bench-btn.active {
+      background: #2C2D36;
+      color: #F2F4F6;
+    }
+
+    body.dark .mini-ticker-card,
+    body.dark .ind-card,
+    body.dark .news-card,
+    body.dark .catalyst-card,
+    body.dark .zoom-btn,
+    body.dark .btn-install-app,
+    body.dark .btn-theme,
+    body.dark .chart-stage,
+    body.dark .modal-sheet,
+    body.dark .z-rank-card {
+      background: #17171C;
+    }
+
+    body.dark .tier-item.active {
+      background: #202128;
+    }
+
+    body.dark .bottom-nav {
+      background: rgba(23, 23, 28, 0.96);
+    }
+
+    body.dark .filter-chip.active {
+      background: #F2F4F6;
+      color: #101012;
+    }
+
+    /* Top Primary Section Switcher ([거시지표 차트] | [커뮤니티 역지표]) */
+    .top-bar-stack {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .top-row-primary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .primary-nav-tabs {
+      display: inline-flex;
+      background: #E5E8EB;
+      padding: 3px;
+      border-radius: 14px;
+      gap: 3px;
+      flex: 1;
+      max-width: 340px;
+    }
+
+    .primary-tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-radius: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .primary-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .top-utility-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-theme {
+      border: 1px solid var(--border-light);
+      background: #FFFFFF;
+      color: var(--text-secondary);
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .sub-switcher-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sub-switcher-row .market-switcher {
+      max-width: 100%;
+    }
+
+    /* =========================================================
+       Contrarian Community Sentiment View Styles
+       ========================================================= */
+    .sentiment-view {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .comm-filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .comm-filter-bar {
+      display: inline-flex;
+      background: #E5E8EB;
+      padding: 3px;
+      border-radius: 13px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .comm-filter-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .comm-filter-btn.active {
+      background: #FFFFFF;
+      color: var(--text-primary);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    .comm-updated-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+    }
+
+    /* Top 2-Col Grid: Gauge + Thermometer */
+    .sentiment-top-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 760px) {
+      .sentiment-top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .widget-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .widget-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+    }
+
+    /* ② Gauge Widget */
+    .gauge-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gauge-svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      overflow: visible;
+    }
+
+    .gauge-score-text {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      margin-top: -12px;
+    }
+
+    .gauge-signal-box {
+      margin-top: 12px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .gauge-quote {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .gauge-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .gauge-thresholds {
+      margin-top: 10px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      font-weight: 600;
+    }
+
+    /* ③ Thermometer + Sparkline Widget */
+    .thermo-main-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .thermo-temp {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+
+    .thermo-status {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .thermo-bar-wrap {
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .thermo-track {
+      height: 14px;
+      border-radius: 999px;
+      background: var(--bg-page);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .thermo-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #1B64DA 0%, #3182F6 32%, #94A3B8 55%, #F97316 78%, #F04452 100%);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .thermo-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      margin-top: 6px;
+    }
+
+    .emotion-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .emotion-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+    }
+
+    .sparkline-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .sparkline-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      margin-bottom: 6px;
+    }
+
+    .sparkline-svg {
+      width: 100%;
+      height: 56px;
+      display: block;
+    }
+
+    /* ① Interactive Brain Map */
+    .brain-stage {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .brain-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 410px;
+    }
+
+    .brain-node {
+      cursor: pointer;
+      transition: transform 0.16s ease, opacity 0.16s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .brain-node:hover {
+      transform: scale(1.05);
+    }
+
+    .brain-legend {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+    }
+
+    .brain-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bl-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .brain-tooltip {
+      position: absolute;
+      pointer-events: none;
+      z-index: 30;
+      background: rgba(25, 31, 40, 0.95);
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 12px;
+      max-width: 245px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.14s ease, transform 0.14s ease;
+    }
+
+    .brain-tooltip.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .bt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .bt-kw {
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .bt-metrics {
+      display: flex;
+      gap: 10px;
+      font-size: 11.5px;
+      color: #D1D6DB;
+      margin-bottom: 7px;
+    }
+
+    .bt-quote {
+      font-size: 11.5px;
+      color: #E5E8EB;
+      line-height: 1.45;
+      padding-top: 7px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    /* ④ Z-Score Trending Top 5 List */
+    .z-rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .z-rank-card {
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .z-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .z-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .z-num.top1 {
+      background: var(--blue-main);
+      color: #FFFFFF;
+    }
+
+    .z-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .z-title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .z-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .z-ticker {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+    }
+
+    .z-src-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+    }
+
+    .z-reason {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .z-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .z-score-badge {
+      font-size: 13px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--red-soft);
+      color: var(--red-main);
+    }
+
+    .z-mult {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+    }
+
   </style>
 </head>
 <body>
   <header class="top-header">
-    <div class="top-header-inner">
-      <div class="market-switcher" role="tablist" aria-label="시장 선택">
-        <button type="button" class="market-btn active" data-market="qqq">
-          <span>나스닥 QQQ</span>
-          <span id="pillScoreQqq" class="market-score-dot tabular-nums">34.7</span>
-        </button>
-        <button type="button" class="market-btn" data-market="semi">
-          <span>반도체 (한·미)</span>
-          <span id="pillScoreSemi" class="market-score-dot tabular-nums">29.7</span>
-        </button>
+    <div class="top-bar-stack">
+      <div class="top-row-primary">
+        <div class="primary-nav-tabs" role="tablist" aria-label="대시보드 모드 선택">
+          <button type="button" class="primary-tab-btn active" data-section="macro">거시지표 차트</button>
+          <button type="button" class="primary-tab-btn" data-section="sentiment">커뮤니티 역지표</button>
+        </div>
+        <div class="top-utility-btns">
+          <button type="button" id="btnThemeToggle" class="btn-theme" title="다크/라이트 모드 전환" aria-label="테마 전환">🌙</button>
+          <button type="button" id="btnInstallApp" class="btn-install-app" aria-label="폰 홈 화면에 추가 안내">앱 추가</button>
+        </div>
       </div>
-      <button type="button" id="btnInstallApp" class="btn-install-app" aria-label="폰 홈 화면에 추가 안내">
-        앱 추가
-      </button>
+      <div class="sub-switcher-row" id="macroSubSwitcher">
+        <div class="market-switcher" role="tablist" aria-label="시장 선택">
+          <button type="button" class="market-btn active" data-market="qqq">
+            <span>나스닥 QQQ</span>
+            <span id="pillScoreQqq" class="market-score-dot tabular-nums">39.8</span>
+          </button>
+          <button type="button" class="market-btn" data-market="semi">
+            <span>반도체 (한·미)</span>
+            <span id="pillScoreSemi" class="market-score-dot tabular-nums">29.3</span>
+          </button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="container">
+    <div id="macroView" style="display:flex;flex-direction:column;gap:14px;">
     <!-- Dynamic Ticker Strip -->
     <section class="ticker-strip single" id="secTickers" aria-label="핵심 시세"></section>
 
@@ -1426,7 +2012,7 @@
     </section>
 
     <!-- 2. Dual Y-Axis Interactive Chart Card -->
-    <section class="card" id="secChart" aria-label="10년 가격 및 공포 탐욕 차트">
+    <section class="card" id="secChart" aria-label="20년 가격 및 공포 탐욕 차트">
       <div class="chart-header">
         <div class="chart-title-group">
           <h2 class="section-title" id="chartTitleText">QQQ × 공포·탐욕 추이</h2>
@@ -1476,7 +2062,7 @@
       </div>
 
       <div class="chart-footer-bar">
-        <span id="chartRangeLabel" class="chart-range-label tabular-nums">2016.01 ~ 2026.12</span>
+        <span id="chartRangeLabel" class="chart-range-label tabular-nums">2006.01 ~ 2026.12</span>
         <span>핀치·휠 확대/축소 · 드래그 이동</span>
       </div>
     </section>
@@ -1517,8 +2103,134 @@
       </div>
     </section>
 
+    </div><!-- /#macroView -->
+
+    <!-- =======================================================
+         Contrarian Community Sentiment View (커뮤니티 역지표)
+         ======================================================= -->
+    <div id="sentimentView" class="sentiment-view view-hidden" aria-label="커뮤니티 역지표 대시보드">
+      <!-- Community Filter Toggle -->
+      <div class="comm-filter-row">
+        <div class="comm-filter-bar" role="tablist" aria-label="커뮤니티 필터">
+          <button type="button" class="comm-filter-btn active" data-region="all">전체</button>
+          <button type="button" class="comm-filter-btn" data-region="global">해외 (Reddit·Stocktwits)</button>
+          <button type="button" class="comm-filter-btn" data-region="kr">국내 (미주갤·종토방)</button>
+        </div>
+        <span id="sentimentUpdated" class="comm-updated-pill tabular-nums">2026.12.05 18:30 기준 · Mock/실시간 연동</span>
+      </div>
+
+      <!-- Top 2-Col: ② 개미 광기 지수 + ③ 한강 vs 가즈아 온도계 -->
+      <div class="sentiment-top-grid">
+        <!-- ② Contrarian Ant Frenzy Gauge -->
+        <section class="card">
+          <div class="widget-head">
+            <h2 class="section-title">개미 광기 지수</h2>
+            <span class="widget-sub">Contrarian Index (0~100)</span>
+          </div>
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 260 150" aria-label="개미 광기 지수 게이지">
+              <defs>
+                <linearGradient id="gaugeArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#1B64DA" />
+                  <stop offset="28%" stop-color="#3182F6" />
+                  <stop offset="50%" stop-color="#94A3B8" />
+                  <stop offset="75%" stop-color="#F97316" />
+                  <stop offset="100%" stop-color="#F04452" />
+                </linearGradient>
+              </defs>
+              <path d="M 24 132 A 106 106 0 0 1 236 132" fill="none" stroke="var(--bg-page)" stroke-width="18" stroke-linecap="round" />
+              <path d="M 24 132 A 106 106 0 0 1 236 132" fill="none" stroke="url(#gaugeArcGrad)" stroke-width="18" stroke-linecap="round" opacity="0.92" />
+              <!-- Needle Group -->
+              <g id="gaugeNeedle" transform="rotate(-90 130 132)" style="transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);">
+                <line x1="130" y1="132" x2="130" y2="36" stroke="var(--text-primary)" stroke-width="3.5" stroke-linecap="round" />
+                <circle cx="130" cy="132" r="8" fill="var(--text-primary)" />
+                <circle cx="130" cy="132" r="3.5" fill="var(--bg-card)" />
+              </g>
+              <text x="16" y="148" font-size="10" font-weight="700" fill="#3182F6">0 공포</text>
+              <text x="130" y="16" text-anchor="middle" font-size="10" font-weight="700" fill="var(--text-tertiary)">50 중립</text>
+              <text x="244" y="148" text-anchor="end" font-size="10" font-weight="700" fill="#F04452">100 광기</text>
+            </svg>
+            <div id="gaugeScoreVal" class="gauge-score-text tabular-nums">--</div>
+            <div id="gaugeSignalBox" class="gauge-signal-box">
+              <span id="gaugeQuote" class="gauge-quote">--</span>
+              <span id="gaugeBadge" class="gauge-badge">--</span>
+            </div>
+            <div class="gauge-thresholds tabular-nums">
+              <span>10점 이하: 분할 매수 기회</span>
+              <span>90점 이상: 매도 주의</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ③ Han River vs Gazua Thermometer + 24h Sparkline -->
+        <section class="card">
+          <div class="widget-head">
+            <h2 class="section-title">한강 vs 가즈아 온도계</h2>
+            <span class="widget-sub">-10°C ~ +50°C 체감 온도</span>
+          </div>
+          <div class="thermo-main-row">
+            <span id="thermoTempVal" class="thermo-temp tabular-nums">--°C</span>
+            <span id="thermoBadge" class="gauge-badge">--</span>
+          </div>
+          <div id="thermoStatus" class="thermo-status">--</div>
+
+          <div class="thermo-bar-wrap">
+            <div class="thermo-track">
+              <div id="thermoFill" class="thermo-fill" style="width: 30%;"></div>
+            </div>
+            <div class="thermo-scale tabular-nums">
+              <span>-10°C 꽁꽁 얼어붙은 한강</span>
+              <span>+20°C</span>
+              <span>+50°C 용광로 가즈아</span>
+            </div>
+          </div>
+
+          <div class="emotion-tags" id="emotionTags"></div>
+
+          <div class="sparkline-box">
+            <div class="sparkline-head tabular-nums">
+              <span>최근 24시간 체감 온도 추이</span>
+              <span id="sparkRangeLabel">최저 --°C · 최고 --°C</span>
+            </div>
+            <svg id="sparklineSvg" class="sparkline-svg" viewBox="0 0 320 56" preserveAspectRatio="none"></svg>
+          </div>
+        </section>
+      </div>
+
+      <!-- ① Center Main Area: Interactive Brain Map -->
+      <section class="card">
+        <div class="widget-head" style="flex-wrap:wrap;">
+          <div>
+            <h2 class="section-title">투자자 뇌 구조 (Brain Map)</h2>
+            <div class="widget-sub" style="margin-top:2px;">언급량이 많을수록 중앙에 크게 표시 · 키워드에 마우스/터치 시 대표 인기글 확인</div>
+          </div>
+          <div class="brain-legend">
+            <span class="brain-legend-item"><span class="bl-dot" style="background:#F04452;"></span>과열·탐욕</span>
+            <span class="brain-legend-item"><span class="bl-dot" style="background:#3182F6;"></span>공포·손절</span>
+            <span class="brain-legend-item"><span class="bl-dot" style="background:#D97706;"></span>중립·관망</span>
+          </div>
+        </div>
+        <div class="brain-stage" id="brainStage">
+          <svg id="brainSvg" class="brain-svg" viewBox="0 0 760 390" role="img" aria-label="투자자 뇌 구조 키워드 시각화"></svg>
+          <div id="brainTooltip" class="brain-tooltip tabular-nums"></div>
+        </div>
+      </section>
+
+      <!-- ④ Mention Z-Score Trending Top 5 -->
+      <section class="card">
+        <div class="widget-head">
+          <div>
+            <h2 class="section-title">언급량 Z-Score 급부상 Top 5</h2>
+            <div class="widget-sub" style="margin-top:2px;">30일 이동평균 대비 갑자기 언급량이 폭증한 종목</div>
+          </div>
+          <span class="active-count-pill">실시간 급등 트렌드</span>
+        </div>
+        <div class="z-rank-list" id="zRankList"></div>
+      </section>
+    </div><!-- /#sentimentView -->
+
     <footer class="disclaimer-footer">
-      2016~2026년 QQQ·SOXX·삼성전자·SK하이닉스 시세 기반 8개 지표 고정 통합 앱 · 투자 참고용
+      2006~2026년(20년) QQQ·SOXX·삼성전자·SK하이닉스 시세 기반 8개 지표 고정 통합 앱 · 투자 참고용
     </footer>
   </main>
 
@@ -1672,7 +2384,13 @@
          3. Grounded 10-Year Historical Anchors (2016 ~ 2026-12-04)
          ========================================================= */
       const QQQ_MONTHLY = [
-        ['2015-12-31', 111.86], ['2016-01-29', 104.13], ['2016-02-29', 102.50], ['2016-03-31', 109.20],
+        ['2006-01-03', 40.80], ['2006-07-31', 37.20], ['2006-12-29', 43.16],
+        ['2007-06-29', 47.60], ['2007-10-31', 54.50], ['2007-12-31', 51.22],
+        ['2008-06-30', 45.17], ['2008-09-30', 38.91], ['2008-11-20', 25.60], ['2008-12-31', 29.74],
+        ['2009-03-09', 26.12], ['2009-06-30', 36.38], ['2009-12-31', 45.75],
+        ['2010-06-30', 42.71], ['2010-12-31', 54.46], ['2011-06-30', 57.05], ['2011-08-19', 50.40], ['2011-12-30', 55.83],
+        ['2012-06-29', 64.16], ['2012-12-31', 65.13], ['2013-06-28', 71.26], ['2013-12-31', 87.96],
+        ['2014-06-30', 93.90], ['2014-12-31', 103.25], ['2015-08-25', 99.10], ['2015-12-31', 111.86], ['2016-01-29', 104.13], ['2016-02-29', 102.50], ['2016-03-31', 109.20],
         ['2016-06-30', 107.54], ['2016-09-30', 118.72], ['2016-12-30', 118.48], ['2017-06-30', 137.64],
         ['2017-12-29', 155.76], ['2018-08-31', 186.65], ['2018-12-31', 154.26], ['2019-06-28', 186.74],
         ['2019-12-31', 212.61], ['2020-02-19', 236.98], ['2020-03-23', 169.30], ['2020-03-31', 190.40],
@@ -1687,7 +2405,10 @@
       ];
 
       const SOXX_ANCHORS = [
-        ['2015-12-31', 7.29], ['2016-01-29', 6.74], ['2016-06-30', 7.74], ['2016-12-30', 10.35],
+        ['2006-01-03', 3.75], ['2007-06-29', 3.92], ['2007-12-31', 3.67],
+        ['2008-11-20', 1.58], ['2008-12-31', 1.80], ['2009-02-27', 1.73], ['2009-12-31', 3.21],
+        ['2010-12-31', 3.71], ['2011-12-30', 3.32], ['2012-12-31', 3.54],
+        ['2013-12-31', 5.01], ['2014-12-31', 7.25], ['2015-12-31', 7.29], ['2016-01-29', 6.74], ['2016-06-30', 7.74], ['2016-12-30', 10.35],
         ['2017-12-29', 14.76], ['2018-08-31', 16.82], ['2018-12-31', 14.14], ['2019-12-31', 23.66],
         ['2020-02-19', 24.90], ['2020-03-23', 16.20], ['2020-12-31', 36.96], ['2021-12-31', 54.06],
         ['2022-06-30', 35.21], ['2022-10-14', 29.80], ['2022-12-30', 35.92], ['2023-07-31', 55.91],
@@ -1697,7 +2418,9 @@
       ];
 
       const SEC_ANCHORS = [
-        ['2015-12-31', 25200], ['2016-12-30', 36000], ['2017-11-01', 57200], ['2018-12-28', 38700],
+        ['2006-01-03', 13200], ['2007-12-28', 11120], ['2008-10-24', 8200], ['2009-12-30', 15980],
+        ['2010-12-30', 18980], ['2011-12-29', 21160], ['2012-12-28', 30440], ['2013-12-30', 27440],
+        ['2014-12-30', 26540], ['2015-12-31', 25200], ['2016-12-30', 36000], ['2017-11-01', 57200], ['2018-12-28', 38700],
         ['2019-12-30', 55800], ['2020-03-23', 42500], ['2021-01-11', 91000], ['2022-09-30', 52600],
         ['2023-12-28', 78500], ['2024-07-11', 87800], ['2024-11-14', 53500], ['2025-12-30', 124000],
         ['2026-03-31', 142000], ['2026-06-30', 358000], ['2026-09-30', 268000], ['2026-11-04', 218000],
@@ -1706,7 +2429,9 @@
       ];
 
       const HYNIX_ANCHORS = [
-        ['2015-12-31', 30750], ['2016-12-30', 44700], ['2018-05-25', 95300], ['2018-12-28', 60500],
+        ['2006-01-03', 35500], ['2007-12-28', 25850], ['2008-11-20', 7050], ['2009-12-30', 23150],
+        ['2010-12-30', 24050], ['2011-12-29', 21950], ['2012-12-28', 25750], ['2013-12-30', 36800],
+        ['2014-12-30', 47750], ['2015-12-31', 30750], ['2016-12-30', 44700], ['2018-05-25', 95300], ['2018-12-28', 60500],
         ['2019-12-30', 94100], ['2020-03-23', 69000], ['2021-03-02', 148500], ['2022-12-29', 75000],
         ['2023-12-28', 141500], ['2024-07-11', 241000], ['2024-12-30', 173900], ['2025-12-30', 625000],
         ['2026-03-31', 790000], ['2026-06-30', 2840000], ['2026-09-30', 1980000], ['2026-10-30', 1520000],
@@ -1854,13 +2579,15 @@
         }
 
         const ysAnchors = [
-          ['2016-01-04', 1.20], ['2017-12-29', 0.52], ['2019-08-30', -0.04], ['2020-03-31', 0.45],
+          ['2006-01-03', -0.02], ['2007-02-28', -0.15], ['2008-12-31', 1.45], ['2010-02-26', 2.82],
+          ['2011-12-30', 1.63], ['2013-12-31', 2.65], ['2015-12-31', 1.21], ['2016-01-04', 1.20], ['2017-12-29', 0.52], ['2019-08-30', -0.04], ['2020-03-31', 0.45],
           ['2021-03-31', 1.58], ['2022-04-01', -0.05], ['2022-12-30', -0.55], ['2023-07-03', -1.06],
           ['2024-09-30', 0.15], ['2025-06-30', 0.48], ['2026-03-31', 0.22], ['2026-12-04', 0.36]
         ].map(([d, v]) => [Date.parse(d + 'T00:00:00Z'), v]);
 
         const dxyAnchors = [
-          ['2016-01-04', 98.8], ['2017-01-03', 103.2], ['2018-02-15', 88.6], ['2019-09-30', 99.4],
+          ['2006-01-03', 89.8], ['2008-03-17', 71.8], ['2009-03-09', 89.2], ['2011-05-02', 73.1],
+          ['2013-12-31', 80.1], ['2015-03-13', 100.3], ['2016-01-04', 98.8], ['2017-01-03', 103.2], ['2018-02-15', 88.6], ['2019-09-30', 99.4],
           ['2020-03-20', 102.8], ['2021-01-06', 89.5], ['2022-09-28', 114.1], ['2023-07-14', 99.9],
           ['2024-04-30', 106.2], ['2025-01-13', 109.6], ['2026-01-27', 95.77], ['2026-06-30', 100.4],
           ['2026-11-10', 101.7], ['2026-12-04', 104.97]
@@ -1876,9 +2603,10 @@
           const tVxn = clamp((isSemi ? 13.5 : 12.5) + rVol20[i] * (isSemi ? 0.48 : 0.58) + dd * (isSemi ? 0.85 : 1.15) - rl * 0.18 + (rand() - 0.5) * 2.0, 11.5, 78.0);
           vxnS = vxnS * 0.78 + tVxn * 0.22;
 
+          const isGfc = dates[i] >= '2008-09-15' && dates[i] <= '2009-04-30';
           const isCovid = dates[i] >= '2020-03-01' && dates[i] <= '2020-05-15';
           const is2022 = dates[i] >= '2022-04-01' && dates[i] <= '2022-12-30';
-          const baseHy = isCovid ? 8.8 : (is2022 ? 5.1 : 3.45);
+          const baseHy = isGfc ? 10.2 : (isCovid ? 8.8 : (is2022 ? 5.1 : 3.45));
           hyS = hyS * 0.88 + clamp(baseHy + dd * 0.11 - rl * 0.03 + (rand() - 0.5) * 0.22, 2.6, 10.9) * 0.12;
 
           const bond20 = -ret20[i] * 0.12 + (rand() - 0.5) * 1.4;
@@ -1921,7 +2649,7 @@
 
       function buildUnifiedDataset() {
         const dates = [];
-        const start = new Date('2016-01-04T00:00:00Z');
+        const start = new Date('2006-01-03T00:00:00Z');
         const end = new Date('2026-12-04T00:00:00Z');
         for (let d = new Date(start); d <= end; d.setUTCDate(d.getUTCDate() + 1)) {
           const day = d.getUTCDay();
@@ -2349,6 +3077,7 @@
       const tooltipEl = document.getElementById('chartTooltip');
 
       const EVENTS = [
+        { date: '2008-11-20', text: '2008 금융위기' },
         { date: '2020-03-23', text: '코로나 폭락' },
         { date: '2022-10-14', text: '금리인상 저점' },
         { date: '2026-06-30', text: 'AI 랠리 고점' }
@@ -2981,6 +3710,421 @@
       renderPulseNews();
       rebuildSeries(true);
       loadExternalDataIfPresent();
+
+      /* =========================================================
+         8. Contrarian Community Sentiment Data & 4 Widgets
+         ========================================================= */
+      let SENTIMENT_DATA = {
+        updatedAt: '2026.12.05 18:30 KST',
+        all: {
+          frenzyIndex: 23.4,
+          tempC: 4.1,
+          statusText: '현재 서학·국내 개미 체감 온도: +4.1°C, 한강 물 온도 체크 중',
+          tempBadge: '공포 경계',
+          topKeywords: ['#한강', '#손절', '#물타기'],
+          spark24h: [14.2, 13.5, 11.8, 9.4, 8.1, 6.5, 5.2, 3.8, 2.9, 3.5, 4.4, 4.1],
+          brain: [
+            { kw: 'NVDA', mentions: 18420, delta: '+214%', sent: 'fear', x: 355, y: 158, r: 47, quote: '"엔비디아 수출통제 + 세레브라스 동맹 소식에 풋옵션 폭주 중"' },
+            { kw: '삼성전자', mentions: 15680, delta: '+340%', sent: 'fear', x: 266, y: 175, r: 42, quote: '"18만8천원 깨졌는데 지금이 지하실이냐 지하 3층이냐"' },
+            { kw: 'SK하이닉스', mentions: 13920, delta: '+285%', sent: 'fear', x: 438, y: 192, r: 39, quote: '"하루에 -6% 빠졌는데 HBM 실적 믿고 분할매수 들어간다"' },
+            { kw: 'FOMC', mentions: 11240, delta: '+162%', sent: 'neutral', x: 344, y: 240, r: 35, quote: '"12월 9일 25bp 인상 96% 반영… 점도표만 안 튀면 반등할 듯"' },
+            { kw: 'SOXX', mentions: 9650, delta: '+198%', sent: 'fear', x: 262, y: 248, r: 32, quote: '"반도체 ETF -6.59% 실화냐, SOXL 들고 있는데 숨이 안 쉬어짐"' },
+            { kw: 'TSLA', mentions: 8420, delta: '+64%', sent: 'greed', x: 424, y: 116, r: 30, quote: '"반도체 피바다인데 테슬라만 버티네, 역시 머스크 가즈아"' },
+            { kw: '한강', mentions: 7850, delta: '+410%', sent: 'fear', x: 294, y: 108, r: 28, quote: '"오늘 한강 수온 몇 도냐… 반도체 몰빵했다가 멘탈 나감"' },
+            { kw: '물타기', mentions: 6120, delta: '+128%', sent: 'neutral', x: 484, y: 146, r: 25, quote: '"현금 30% 남겨둔 사람 승리자, 오늘부터 5분할 매수 시작"' },
+            { kw: 'QQQ', mentions: 5400, delta: '+88%', sent: 'neutral', x: 416, y: 262, r: 24, quote: '"개별주 무서워서 결국 QQQ 적립식으로 돌아왔다"' },
+            // Peripheral callouts outside brain silhouette
+            { kw: '세레브라스', mentions: 3420, delta: '+520%', sent: 'fear', outer: true, ax: 472, ay: 100, lx: 585, ly: 76, quote: '"S램 기반 AI 추론 칩이 HBM 대체할 수 있나 논쟁 폭발"' },
+            { kw: '달러 105', mentions: 2890, delta: '+145%', sent: 'fear', outer: true, ax: 245, ay: 122, lx: 115, ly: 96, quote: '"DXY 105 돌파 직전… 강달러 진정돼야 나스닥 숨통 트인다"' },
+            { kw: 'YOLO', mentions: 2310, delta: '+52%', sent: 'greed', outer: true, ax: 505, ay: 215, lx: 620, ly: 232, quote: '"WSB에서 NVDA 연말 콜옵션 YOLO 인증글 올라오는 중"' },
+            { kw: '숏스퀴즈', mentions: 1940, delta: '+74%', sent: 'greed', outer: true, ax: 238, ay: 255, lx: 112, ly: 274, quote: '"FOMC 직후 공매도 숏커버링 반등 노려본다"' }
+          ],
+          trending: [
+            { name: 'SK하이닉스', ticker: '000660', zScore: 4.4, mult: 5.2, sources: ['종토방', '미주갤'], reason: '하루 -6.28% 급락 및 세레브라스 S램·HBM 논쟁 폭주' },
+            { name: '엔비디아', ticker: 'NVDA', zScore: 4.1, mult: 4.7, sources: ['Reddit', 'Stocktwits'], reason: '동남아 우회 수출 규제 강화 및 2027 GPU 출하 둔화 우려' },
+            { name: '삼성전자', ticker: '005930', zScore: 3.8, mult: 4.3, sources: ['종토방', '미주갤'], reason: '외국인·기관 동반 매도로 188,800원(-6.07%) 급락' },
+            { name: '반도체 ETF', ticker: 'SOXX', zScore: 3.5, mult: 3.9, sources: ['Reddit', '미주갤'], reason: 'SOXX -6.59% 하락에 레버리지(SOXL) 손절·물타기 격론' },
+            { name: '마이크론', ticker: 'MU', zScore: 2.9, mult: 3.1, sources: ['Stocktwits', 'Reddit'], reason: '메모리 효율화(TurboQuant) 이슈에 따른 HBM 수요 논쟁' }
+          ]
+        },
+        global: {
+          frenzyIndex: 37.8,
+          tempC: 12.7,
+          statusText: '현재 해외 개미 체감 온도: +12.7°C, 딥바이 vs 풋옵션 공방',
+          tempBadge: '관망·혼조',
+          topKeywords: ['#cooked', '#dipbuy', '#FOMO'],
+          spark24h: [21.5, 19.8, 18.0, 15.2, 13.6, 11.4, 10.8, 12.1, 13.4, 14.0, 13.1, 12.7],
+          brain: [
+            { kw: 'NVDA', mentions: 14200, delta: '+205%', sent: 'fear', x: 355, y: 158, r: 47, quote: '"Export curbs headline triggered panic puts, but AI capex intact"' },
+            { kw: 'SOXX', mentions: 8900, delta: '+184%', sent: 'fear', x: 266, y: 175, r: 40, quote: '"Semis down 6.5% in one session — classic shakeout or cycle top?"' },
+            { kw: 'TSLA', mentions: 7800, delta: '+71%', sent: 'greed', x: 438, y: 185, r: 38, quote: '"Calls printing while chips bleed, rotation into mega-cap autonomy"' },
+            { kw: 'FOMC', mentions: 7100, delta: '+148%', sent: 'neutral', x: 344, y: 240, r: 35, quote: '"96% priced for 25bp hike Dec 9 — market watching 2027 dot plot"' },
+            { kw: 'cooked', mentions: 6150, delta: '+310%', sent: 'fear', x: 264, y: 248, r: 32, quote: '"My SOXL weeklies are completely cooked after today"' },
+            { kw: 'YOLO', mentions: 5200, delta: '+68%', sent: 'greed', x: 422, y: 112, r: 30, quote: '"Buying January QQQ calls on the dip, fear = opportunity"' },
+            { kw: 'MU', mentions: 4500, delta: '+190%', sent: 'fear', x: 294, y: 108, r: 27, quote: '"TurboQuant memory fear hit MU hard, forward P/E looks cheap"' },
+            { kw: 'QQQ', mentions: 4100, delta: '+82%', sent: 'neutral', x: 484, y: 145, r: 25, quote: '"Holding $650 support on QQQ, waiting for CPI next week"' },
+            { kw: 'Calls', mentions: 3750, delta: '+54%', sent: 'greed', x: 416, y: 262, r: 24, quote: '"Unusual call sweep spotted on AMD and NVDA near close"' },
+            { kw: 'Cerebras', mentions: 2980, delta: '+490%', sent: 'fear', outer: true, ax: 472, ay: 100, lx: 585, ly: 76, quote: '"SRAM wafer-scale inference deal rattling HBM memory bulls"' },
+            { kw: 'DXY 105', mentions: 2240, delta: '+130%', sent: 'fear', outer: true, ax: 245, ay: 122, lx: 115, ly: 96, quote: '"10Y yield above 5% + strong dollar squeezing tech multiples"' },
+            { kw: 'FOMO', mentions: 1980, delta: '+41%', sent: 'greed', outer: true, ax: 505, ay: 215, lx: 620, ly: 232, quote: '"Dip buyers rushing in afraid to miss a post-FOMC bounce"' },
+            { kw: 'Puts', mentions: 1850, delta: '+175%', sent: 'fear', outer: true, ax: 238, ay: 255, lx: 112, ly: 274, quote: '"Put/Call ratio spiking as funds hedge before Wednesday FOMC"' }
+          ],
+          trending: [
+            { name: 'NVIDIA', ticker: 'NVDA', zScore: 4.2, mult: 4.8, sources: ['Reddit', 'Stocktwits'], reason: '중국 우회 수출 규제 청문회 발언 및 세레브라스 협력 이슈' },
+            { name: 'Semiconductor ETF', ticker: 'SOXX', zScore: 3.7, mult: 4.1, sources: ['Reddit', 'Stocktwits'], reason: '하루 -6.59% 급락으로 레버리지·옵션 거래량 폭증' },
+            { name: 'Micron Tech', ticker: 'MU', zScore: 3.2, mult: 3.5, sources: ['Stocktwits', 'Reddit'], reason: '저메모리 AI 추론 기술 발표에 따른 메모리 업황 논쟁' },
+            { name: 'Tesla', ticker: 'TSLA', zScore: 2.6, mult: 2.8, sources: ['Reddit', 'Stocktwits'], reason: '반도체 하락장 속 상대적 강세에 콜옵션 매수세 유입' },
+            { name: 'AMD', ticker: 'AMD', zScore: 2.4, mult: 2.5, sources: ['Stocktwits'], reason: '엔비디아 규제 반사이익 vs 섹터 동반 약세 공방' }
+          ]
+        },
+        kr: {
+          frenzyIndex: 9.2,
+          tempC: -4.5,
+          statusText: '현재 국내 개미 체감 온도: -4.5°C, 꽁꽁 얼어붙은 한강 · 투매 공포',
+          tempBadge: '극단적 공포',
+          topKeywords: ['#한강', '#손절', '#지하실'],
+          spark24h: [8.4, 7.1, 5.5, 2.2, -0.4, -1.8, -3.2, -5.1, -6.0, -5.2, -4.8, -4.5],
+          brain: [
+            { kw: '삼성전자', mentions: 15680, delta: '+340%', sent: 'fear', x: 355, y: 158, r: 47, quote: '"장초반 21만원 찍고 18만8천원 마감 실화냐… 외인 매도 폭탄"' },
+            { kw: 'SK하이닉스', mentions: 13920, delta: '+285%', sent: 'fear', x: 266, y: 175, r: 43, quote: '"143만에서 125만까지 수직낙하, HBM 독주 깨지냐 공포 확산"' },
+            { kw: '한강', mentions: 7850, delta: '+410%', sent: 'fear', x: 438, y: 190, r: 38, quote: '"미주갤·종토방 실시간 한강 수온 검색량 폭주"' },
+            { kw: '손절', mentions: 6940, delta: '+365%', sent: 'fear', x: 344, y: 242, r: 34, quote: '"신용 미수 반대매매 나올까봐 눈물 머금고 손절했다"' },
+            { kw: 'SOXL', mentions: 6120, delta: '+290%', sent: 'fear', x: 264, y: 248, r: 32, quote: '"반도체 3배 레버리지 들고 있다가 하루에 -19% 맞음"' },
+            { kw: '엔비디아', mentions: 5480, delta: '+195%', sent: 'fear', x: 422, y: 114, r: 30, quote: '"젠슨 황 청문회 발언 이후 서학개미 투심 급랭"' },
+            { kw: '물타기', mentions: 4320, delta: '+138%', sent: 'neutral', x: 294, y: 108, r: 27, quote: '"남들 다 던질 때가 기회다, 삼성·하닉 1차 분할매수 완료"' },
+            { kw: '지하실', mentions: 3910, delta: '+275%', sent: 'fear', x: 484, y: 146, r: 25, quote: '"바닥인 줄 알고 샀는데 지하실 밑에 또 지하실이 있네"' },
+            { kw: '환율', mentions: 3120, delta: '+112%', sent: 'neutral', x: 416, y: 262, r: 24, quote: '"달러 105 근접에 외국인 수급 이탈 우려 커지는 중"' },
+            { kw: '세레브라스', mentions: 2840, delta: '+540%', sent: 'fear', outer: true, ax: 472, ay: 100, lx: 585, ly: 76, quote: '"엔비디아·세레브라스 S램 협력 소식에 HBM 피크아웃 우려"' },
+            { kw: 'FOMC', mentions: 2560, delta: '+160%', sent: 'neutral', outer: true, ax: 245, ay: 122, lx: 115, ly: 96, quote: '"12월 9일 연준 금리 결정 보고 들어가자는 관망파 증가"' },
+            { kw: '저평가', mentions: 1920, delta: '+95%', sent: 'greed', outer: true, ax: 505, ay: 215, lx: 620, ly: 232, quote: '"선행 PER 5배대 진입, 악재 선반영됐다는 증권가 리포트 화제"' },
+            { kw: '구조대', mentions: 1680, delta: '+240%', sent: 'fear', outer: true, ax: 238, ay: 255, lx: 112, ly: 274, quote: '"고점 물린 개미들 구조대 언제 오냐는 글 도배"' }
+          ],
+          trending: [
+            { name: 'SK하이닉스', ticker: '000660', zScore: 4.6, mult: 5.4, sources: ['종토방', '미주갤'], reason: '장중 고점 대비 급락(-6.28%) 및 S램·HBM 대체 논쟁' },
+            { name: '삼성전자', ticker: '005930', zScore: 4.2, mult: 4.9, sources: ['종토방'], reason: '외국인·기관 대량 매도로 188,800원 마감, 투매 심리 극대화' },
+            { name: '반도체 3배 ETF', ticker: 'SOXL', zScore: 3.9, mult: 4.4, sources: ['미주갤'], reason: '미국 SOXX -6.59% 급락에 서학개미 손절·물타기 논쟁 폭증' },
+            { name: '엔비디아', ticker: 'NVDA', zScore: 3.4, mult: 3.7, sources: ['미주갤'], reason: '수출통제 강화 및 2027 GPU 성장 둔화 전망에 불안 확산' },
+            { name: '나스닥 3배 ETF', ticker: 'TQQQ', zScore: 2.8, mult: 3.0, sources: ['미주갤'], reason: '12월 FOMC 금리 인상 경계감 속 저점 분할매수 타진' }
+          ]
+        }
+      };
+
+      const sentimentState = {
+        section: 'macro', // 'macro' | 'sentiment'
+        region: 'all'     // 'all' | 'global' | 'kr'
+      };
+
+      function getContrarianSignal(score) {
+        if (score >= 90) {
+          return { quote: '"모두가 환호할 때가 도망칠 때"', badge: '매도 주의', color: '#D92B3A', bg: 'var(--red-soft)' };
+        }
+        if (score <= 10) {
+          return { quote: '"지하실 밑에 또 지하실"', badge: '분할 매수 기회', color: '#1B64DA', bg: 'var(--blue-soft)' };
+        }
+        if (score <= 35) {
+          return { quote: '"투심 위축 구간 · 분할 접근 탐색"', badge: '공포 · 분할 관심', color: '#3182F6', bg: 'var(--blue-soft)' };
+        }
+        if (score >= 66) {
+          return { quote: '"추격 매수 경계 · 변동성 유의"', badge: '과열 경계', color: '#F04452', bg: 'var(--red-soft)' };
+        }
+        return { quote: '"과열도 공포도 아닌 균형 구간"', badge: '중립 · 관망', color: '#4E5968', bg: 'var(--bg-subtle)' };
+      }
+
+      function renderSentimentDashboard() {
+        const d = SENTIMENT_DATA[sentimentState.region];
+        if (!d) return;
+
+        // ② Ant Frenzy Gauge
+        const score = clamp(d.frenzyIndex, 0, 100);
+        const angle = -90 + (score / 100) * 180;
+        document.getElementById('gaugeNeedle').setAttribute('transform', `rotate(${angle.toFixed(1)} 130 132)`);
+        const sig = getContrarianSignal(score);
+        const scoreEl = document.getElementById('gaugeScoreVal');
+        scoreEl.textContent = `${score.toFixed(1)}점`;
+        scoreEl.style.color = sig.color;
+
+        const sigBox = document.getElementById('gaugeSignalBox');
+        sigBox.style.background = sig.bg;
+        document.getElementById('gaugeQuote').textContent = sig.quote;
+        const badgeEl = document.getElementById('gaugeBadge');
+        badgeEl.textContent = sig.badge;
+        badgeEl.style.background = sig.color;
+        badgeEl.style.color = '#FFFFFF';
+
+        // ③ Thermometer & 24h Sparkline
+        const temp = clamp(d.tempC, -10, 50);
+        const tempPct = ((temp + 10) / 60) * 100;
+        const tempEl = document.getElementById('thermoTempVal');
+        tempEl.textContent = `${temp > 0 ? '+' : ''}${temp.toFixed(1)}°C`;
+        tempEl.style.color = temp <= 5 ? '#3182F6' : (temp >= 30 ? '#F04452' : 'var(--text-primary)');
+
+        const tBadge = document.getElementById('thermoBadge');
+        tBadge.textContent = d.tempBadge;
+        tBadge.style.background = temp <= 5 ? 'var(--blue-soft)' : (temp >= 30 ? 'var(--red-soft)' : 'var(--bg-page)');
+        tBadge.style.color = temp <= 5 ? '#3182F6' : (temp >= 30 ? '#F04452' : 'var(--text-secondary)');
+
+        document.getElementById('thermoStatus').textContent = d.statusText;
+        const fillEl = document.getElementById('thermoFill');
+        fillEl.style.width = `${clamp(tempPct, 4, 100)}%`;
+        fillEl.style.background = temp <= 5
+          ? 'linear-gradient(90deg, #1B64DA 0%, #3182F6 100%)'
+          : (temp >= 28
+            ? 'linear-gradient(90deg, #F97316 0%, #F04452 100%)'
+            : 'linear-gradient(90deg, #3182F6 0%, #94A3B8 100%)');
+
+        document.getElementById('emotionTags').innerHTML = (d.topKeywords || []).map(kw =>
+          `<span class="emotion-tag">${kw}</span>`
+        ).join('');
+
+        renderSparkline(d.spark24h || [0, 0]);
+
+        // ① Brain Map
+        renderBrainMap(d.brain || []);
+
+        // ④ Z-Score Top 5
+        renderZRankList(d.trending || []);
+      }
+
+      function renderSparkline(pts) {
+        const svg = document.getElementById('sparklineSvg');
+        if (!pts || pts.length < 2) { svg.innerHTML = ''; return; }
+        const minV = Math.min(...pts);
+        const maxV = Math.max(...pts);
+        const span = Math.max(2, maxV - minV);
+        document.getElementById('sparkRangeLabel').textContent =
+          `최저 ${minV > 0 ? '+' : ''}${minV.toFixed(1)}°C · 최고 ${maxV > 0 ? '+' : ''}${maxV.toFixed(1)}°C`;
+
+        const w = 320, h = 56, padY = 8;
+        const coords = pts.map((v, i) => {
+          const x = (i / (pts.length - 1)) * w;
+          const y = padY + (1 - (v - minV) / span) * (h - padY * 2);
+          return [x, y];
+        });
+        const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(' ');
+        const areaPath = `${linePath} L${w},${h} L0,${h} Z`;
+        const last = pts[pts.length - 1];
+        const col = last <= 5 ? '#3182F6' : (last >= 30 ? '#F04452' : '#64748B');
+        const lastCoord = coords[coords.length - 1];
+
+        svg.innerHTML = `
+          <defs>
+            <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${col}" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="${col}" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          <path d="${areaPath}" fill="url(#sparkFill)" />
+          <path d="${linePath}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="${lastCoord[0].toFixed(1)}" cy="${lastCoord[1].toFixed(1)}" r="3.5" fill="${col}" />
+        `;
+      }
+
+      function renderBrainMap(items) {
+        const svg = document.getElementById('brainSvg');
+        const isDark = document.body.classList.contains('dark');
+        const palette = {
+          fear: isDark
+            ? { fill: 'rgba(49, 130, 246, 0.24)', stroke: '#3182F6', text: '#8CC0FF', label: '공포·손절' }
+            : { fill: '#E3F0FF', stroke: '#93C5FD', text: '#1B64DA', label: '공포·손절' },
+          greed: isDark
+            ? { fill: 'rgba(240, 68, 82, 0.24)', stroke: '#F04452', text: '#FF949D', label: '과열·탐욕' }
+            : { fill: '#FFE6E8', stroke: '#FCA5A5', text: '#D92B3A', label: '과열·탐욕' },
+          neutral: isDark
+            ? { fill: 'rgba(245, 158, 11, 0.20)', stroke: '#F59E0B', text: '#FCD34D', label: '중립·관망' }
+            : { fill: '#FEF3C7', stroke: '#FCD34D', text: '#B45309', label: '중립·관망' }
+        };
+
+        const headStroke = isDark ? '#353742' : '#D1D6DB';
+        const brainFill = isDark ? '#1D1E25' : '#F8FAFC';
+        const brainStroke = isDark ? '#434654' : '#CBD5E1';
+
+        // Recognizable human side-profile head + inner cerebral cortex silhouette
+        let markup = `
+          <!-- Subtle Human Side-Profile Head Silhouette (facing right) -->
+          <path d="M 275 352 C 268 320, 250 302, 232 284 C 192 246, 178 192, 194 134 C 212 70, 276 34, 360 34 C 452 34, 524 80, 536 154 C 542 184, 548 202, 560 220 C 566 230, 562 242, 548 246 L 542 250 C 545 262, 540 274, 530 280 C 530 294, 522 308, 502 314 C 474 322, 444 320, 424 334 L 418 362"
+                fill="none" stroke="${headStroke}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+          <!-- Inner Brain Cortex Outline -->
+          <path d="M 262 276 C 224 270, 206 232, 214 188 C 210 144, 236 96, 286 78 C 324 60, 386 58, 434 78 C 482 94, 514 134, 514 182 C 514 226, 486 266, 442 280 C 414 290, 384 282, 362 292 C 332 304, 290 296, 262 276 Z"
+                fill="${brainFill}" stroke="${brainStroke}" stroke-width="2" stroke-dasharray="5 4" />
+        `;
+
+        // Draw inner bubbles & outer leader callouts
+        items.forEach((it, idx) => {
+          const p = palette[it.sent] || palette.neutral;
+          if (it.outer) {
+            const boxW = Math.max(82, it.kw.length * 12 + 24);
+            const boxX = it.lx - boxW / 2;
+            const boxY = it.ly - 16;
+            markup += `
+              <g class="brain-node" data-bidx="${idx}">
+                <line x1="${it.ax}" y1="${it.ay}" x2="${it.lx}" y2="${it.ly}" stroke="${p.stroke}" stroke-width="1.5" stroke-dasharray="3 3" />
+                <circle cx="${it.ax}" cy="${it.ay}" r="4" fill="${p.text}" />
+                <rect x="${boxX}" y="${boxY}" width="${boxW}" height="32" rx="16" fill="${p.fill}" stroke="${p.stroke}" stroke-width="1.4" />
+                <text x="${it.lx}" y="${it.ly + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="${p.text}">${it.kw}</text>
+              </g>
+            `;
+          } else {
+            const fs = it.r >= 40 ? 15 : (it.r >= 30 ? 13 : 11.5);
+            markup += `
+              <g class="brain-node" data-bidx="${idx}">
+                <circle cx="${it.x}" cy="${it.y}" r="${it.r}" fill="${p.fill}" stroke="${p.stroke}" stroke-width="1.6" />
+                <text x="${it.x}" y="${it.y - 2}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${p.text}">${it.kw}</text>
+                <text x="${it.x}" y="${it.y + 13}" text-anchor="middle" font-size="10" font-weight="600" fill="${p.text}" opacity="0.82">${(it.mentions / 1000).toFixed(1)}k</text>
+              </g>
+            `;
+          }
+        });
+
+        svg.innerHTML = markup;
+      }
+
+      const brainStage = document.getElementById('brainStage');
+      const brainTooltip = document.getElementById('brainTooltip');
+
+      function showBrainTooltip(idx, clientX, clientY) {
+        const items = (SENTIMENT_DATA[sentimentState.region] || {}).brain || [];
+        const it = items[idx];
+        if (!it) return;
+        const sentLabel = it.sent === 'greed' ? '과열·탐욕' : (it.sent === 'fear' ? '공포·손절' : '중립·관망');
+        const sentCol = it.sent === 'greed' ? '#FF8A93' : (it.sent === 'fear' ? '#7BB3FF' : '#FCD34D');
+
+        brainTooltip.innerHTML = `
+          <div class="bt-top">
+            <span class="bt-kw">${it.kw}</span>
+            <span style="font-size:11px;font-weight:700;color:${sentCol};">${sentLabel}</span>
+          </div>
+          <div class="bt-metrics">
+            <span>24h 언급 <strong>${it.mentions.toLocaleString('ko-KR')}건</strong></span>
+            <span style="color:${sentCol};font-weight:700;">전일비 ${it.delta}</span>
+          </div>
+          <div class="bt-quote">${it.quote}</div>
+        `;
+
+        const rect = brainStage.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        const left = (x + 255 < rect.width) ? (x + 12) : Math.max(8, x - 255);
+        const top = clamp(y - 45, 8, Math.max(8, rect.height - 120));
+        brainTooltip.style.left = left + 'px';
+        brainTooltip.style.top = top + 'px';
+        brainTooltip.classList.add('visible');
+      }
+
+      brainStage.addEventListener('mousemove', (e) => {
+        const node = e.target.closest('.brain-node');
+        if (node) {
+          showBrainTooltip(Number(node.dataset.bidx), e.clientX, e.clientY);
+        } else {
+          brainTooltip.classList.remove('visible');
+        }
+      });
+
+      brainStage.addEventListener('mouseleave', () => brainTooltip.classList.remove('visible'));
+
+      brainStage.addEventListener('click', (e) => {
+        const node = e.target.closest('.brain-node');
+        if (node) {
+          showBrainTooltip(Number(node.dataset.bidx), e.clientX, e.clientY);
+        } else {
+          brainTooltip.classList.remove('visible');
+        }
+      });
+
+      function renderZRankList(items) {
+        const list = document.getElementById('zRankList');
+        list.innerHTML = items.map((it, idx) => `
+          <div class="z-rank-card">
+            <div class="z-left">
+              <span class="z-num ${idx === 0 ? 'top1' : ''} tabular-nums">${idx + 1}</span>
+              <div class="z-info">
+                <div class="z-title-row">
+                  <span class="z-name">${it.name}</span>
+                  <span class="z-ticker tabular-nums">${it.ticker}</span>
+                  ${(it.sources || []).map(s => `<span class="z-src-pill">${s}</span>`).join('')}
+                </div>
+                <div class="z-reason">${it.reason}</div>
+              </div>
+            </div>
+            <div class="z-right tabular-nums">
+              <span class="z-score-badge">Z-Score +${Number(it.zScore).toFixed(1)}</span>
+              <span class="z-mult">평소 대비 ${Number(it.mult).toFixed(1)}배</span>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Primary Section Switcher ([거시지표 차트] | [커뮤니티 역지표])
+      function switchPrimarySection(sec) {
+        sentimentState.section = sec;
+        document.querySelectorAll('.primary-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.section === sec));
+        const isMacro = sec === 'macro';
+        document.getElementById('macroSubSwitcher').classList.toggle('view-hidden', !isMacro);
+        document.getElementById('macroView').classList.toggle('view-hidden', !isMacro);
+        document.getElementById('sentimentView').classList.toggle('view-hidden', isMacro);
+        document.querySelector('.bottom-nav').classList.toggle('view-hidden', !isMacro);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        if (isMacro) {
+          requestAnimationFrame(() => drawChart());
+        } else {
+          renderSentimentDashboard();
+        }
+      }
+
+      document.querySelectorAll('.primary-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchPrimarySection(btn.dataset.section));
+      });
+
+      // Community Region Filter
+      document.querySelectorAll('.comm-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.comm-filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          sentimentState.region = btn.dataset.region;
+          brainTooltip.classList.remove('visible');
+          renderSentimentDashboard();
+        });
+      });
+
+      // Dark / Light Theme Toggle
+      const themeBtn = document.getElementById('btnThemeToggle');
+      themeBtn.addEventListener('click', () => {
+        const dark = document.body.classList.toggle('dark');
+        themeBtn.textContent = dark ? '☀️' : '🌙';
+        if (sentimentState.section === 'sentiment') {
+          renderSentimentDashboard();
+        } else {
+          drawChart();
+        }
+      });
+
+      // Optional live sentiment.json fetch when hosted on GitHub Pages
+      async function loadExternalSentimentIfPresent() {
+        try {
+          if (window.location.protocol === 'file:' || window.location.protocol === 'about:' || window.location.protocol === 'data:') return;
+          const res = await fetch('./sentiment.json', { cache: 'no-store' });
+          if (!res.ok) return;
+          const live = await res.json();
+          if (live && live.all && typeof live.all.frenzyIndex === 'number') {
+            ['all', 'global', 'kr'].forEach(k => {
+              if (live[k] && typeof live[k].frenzyIndex === 'number') {
+                SENTIMENT_DATA[k].frenzyIndex = live[k].frenzyIndex;
+                SENTIMENT_DATA[k].tempC = live[k].tempC;
+                if (live[k].topKeywords && live[k].topKeywords.length) SENTIMENT_DATA[k].topKeywords = live[k].topKeywords;
+              }
+            });
+            if (live.updatedAt) {
+              document.getElementById('sentimentUpdated').textContent = `${live.updatedAt} 자동 갱신`;
+            }
+            if (sentimentState.section === 'sentiment') renderSentimentDashboard();
+          }
+        } catch (err) {
+          // Keep built-in mock dataset when offline
+        }
+      }
+
+      switchPrimarySection('macro');
+      loadExternalSentimentIfPresent();
+
     })();
   </script>
 </body>

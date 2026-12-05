@@ -34,7 +34,7 @@ def fetch_fred_series(series_id: str) -> pd.Series:
     return df.set_index(date_col)[val_col].dropna()
 
 
-def fetch_close_series(ticker: str, period: str = "11y") -> pd.Series:
+def fetch_close_series(ticker: str, period: str = "21y") -> pd.Series:
     hist = yf.Ticker(ticker).history(period=period, auto_adjust=True)
     if hist.empty or "Close" not in hist.columns:
         raise RuntimeError(f"Failed to fetch daily data for {ticker}")
@@ -101,8 +101,8 @@ def build_market_rows(
     put_call = (0.85 + (vxn - 20.0) * 0.014 - ret20 * 0.008).clip(0.52, 1.52)
 
     rows = []
-    # Keep last 10 years (~2520 trading days)
-    cutoff = df.index[-1] - pd.DateOffset(years=10)
+    # Keep last 20 years (~5040 trading days)
+    cutoff = df.index[-1] - pd.DateOffset(years=20)
     sliced = df[df.index >= cutoff]
 
     for dt in sliced.index:
