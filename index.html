@@ -1886,6 +1886,335 @@
       color: var(--text-tertiary);
     }
 
+  
+    /* =========================================================
+       Sector Attractiveness View (8-Sector Rotation Board)
+       ========================================================= */
+    .sector-view {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sector-board-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .sector-row {
+      width: 100%;
+      border: 1.5px solid var(--border-light);
+      border-radius: 16px;
+      padding: 13px 15px;
+      background: var(--bg-card);
+      display: grid;
+      grid-template-columns: 28px minmax(115px, 1.3fr) minmax(88px, 0.9fr) minmax(80px, 1fr) auto;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.1s ease;
+    }
+
+    .sector-row:hover {
+      border-color: #CBD5E1;
+      background: var(--bg-subtle);
+    }
+
+    .sector-row.active {
+      border-color: var(--blue-main);
+      box-shadow: 0 2px 12px rgba(49, 130, 246, 0.12);
+    }
+
+    @media (max-width: 680px) {
+      .sector-row {
+        grid-template-columns: 24px 1fr auto;
+        gap: 8px 10px;
+        padding: 12px 12px;
+      }
+      .sr-bar-wrap {
+        display: none;
+      }
+      .sr-price-col {
+        grid-column: 2 / 3;
+      }
+      .sr-score-col {
+        grid-row: 1 / 3;
+        grid-column: 3 / 4;
+      }
+    }
+
+    .sr-rank {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--bg-page);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sr-rank.top {
+      background: var(--blue-main);
+      color: #FFFFFF;
+    }
+
+    .sr-name-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .sr-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sr-ticker {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-tertiary);
+      background: var(--bg-page);
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+
+    .sr-cat {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      font-weight: 500;
+    }
+
+    .sr-price-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1px;
+    }
+
+    @media (max-width: 680px) {
+      .sr-price-col {
+        flex-direction: row;
+        align-items: baseline;
+        gap: 6px;
+      }
+    }
+
+    .sr-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .sr-chg {
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .sr-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sr-mini-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-page);
+      overflow: hidden;
+    }
+
+    .sr-mini-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .sr-score-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+    }
+
+    .sr-score-num {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .sr-grade-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .sector-chart-stage {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      touch-action: none;
+      user-select: none;
+      cursor: grab;
+    }
+
+    .sector-chart-stage:active {
+      cursor: grabbing;
+    }
+
+    @media (max-width: 640px) {
+      .sector-chart-stage {
+        height: 270px;
+      }
+    }
+
+    #sectorChartCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .primary-nav-tabs {
+      max-width: 440px;
+    }
+
+    @media (max-width: 520px) {
+      .primary-tab-btn {
+        font-size: 12px;
+        padding: 7px 6px;
+      }
+    }
+
+  
+    .sr-slot-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+      flex-shrink: 0;
+    }
+
+    .compare-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .compare-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .compare-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+    }
+
+    .compare-toggle {
+      display: inline-flex;
+      background: var(--bg-page);
+      padding: 3px;
+      border-radius: 10px;
+      gap: 2px;
+    }
+
+    .cmp-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .cmp-btn.active {
+      background: var(--bg-card);
+      color: var(--blue-main);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+  
+    /* Sector Rank Bump Chart (8개 섹터 등수 변화 차트) */
+    .bump-stage {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .bump-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .bump-series {
+      cursor: pointer;
+      transition: opacity 0.18s ease;
+    }
+
+    .bump-legend-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .bump-pill {
+      border: 1px solid var(--border-light);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .bump-pill.active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--blue-main);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
   </style>
 </head>
 <body>
@@ -1894,6 +2223,7 @@
       <div class="top-row-primary">
         <div class="primary-nav-tabs" role="tablist" aria-label="대시보드 모드 선택">
           <button type="button" class="primary-tab-btn active" data-section="macro">거시지표 차트</button>
+          <button type="button" class="primary-tab-btn" data-section="sectors">섹터 매력도</button>
           <button type="button" class="primary-tab-btn" data-section="sentiment">커뮤니티 역지표</button>
         </div>
         <div class="top-utility-btns">
@@ -2104,6 +2434,93 @@
     </section>
 
     </div><!-- /#macroView -->
+
+    <!-- =======================================================
+         8-Sector Attractiveness Board View (섹터 매력도)
+         ======================================================= -->
+    <div id="sectorView" class="sector-view view-hidden" aria-label="8개 섹터별 매력도 보드">
+      <!-- 1. 8-Sector Attractiveness Ranking Board -->
+      <section class="card">
+        <div class="widget-head" style="flex-wrap:wrap;">
+          <div>
+            <h2 class="section-title">섹터별 매력도 랭킹 (8개 핵심 섹터)</h2>
+            <div class="widget-sub" style="margin-top:2px;">점수가 낮을수록 공포·저평가 구간(매력도 1위) · 섹터를 누르면 등수 추이와 20년 차트가 강조됩니다</div>
+          </div>
+          <span class="active-count-pill tabular-nums">8개 지표 고정 · 2026.12.04 마감</span>
+        </div>
+        <div class="sector-board-list" id="sectorBoardList"></div>
+      </section>
+
+      <!-- 2. NEW: 8-Sector Rank Change Bump Chart -->
+      <section class="card">
+        <div class="chart-header">
+          <div class="chart-title-group">
+            <h2 class="section-title">8개 섹터 매력도 등수 변화 (1위~8위)</h2>
+            <div class="widget-sub" style="margin-top:2px;">1위 = 가장 저평가(공포) · 섹터 칩이나 선을 누르면 해당 섹터 순위 흐름만 또렷하게 강조됩니다</div>
+          </div>
+          <div class="tf-segmented" id="bumpPeriodGroup" role="tablist" aria-label="등수 변화 기간">
+            <button type="button" class="tf-btn active" data-bperiod="1y">최근 1년</button>
+            <button type="button" class="tf-btn" data-bperiod="5y">최근 5년</button>
+            <button type="button" class="tf-btn" data-bperiod="20y">20년(연도별)</button>
+          </div>
+        </div>
+        <div class="bump-legend-row" id="bumpLegendRow"></div>
+        <div class="bump-stage" id="bumpStage">
+          <svg id="bumpSvg" class="bump-svg" viewBox="0 0 760 320" role="img" aria-label="8개 섹터 등수 변화 그래프"></svg>
+          <div id="bumpTooltip" class="chart-tooltip tabular-nums"></div>
+        </div>
+      </section>
+
+      <!-- 3. Single-Sector 20Y Dual Y-Axis Chart (Full Wheel/Drag/Pinch) -->
+      <section class="card">
+        <div class="chart-header">
+          <div class="chart-title-group">
+            <h2 class="section-title" id="sectorChartTitle">반도체(SOXX) × 20년 공포·탐욕 추이</h2>
+            <div class="chart-legend">
+              <span class="legend-item">
+                <span class="legend-swatch-price"></span>
+                <span id="sectorLegendPrice">SOXX 가격 (좌측, USD)</span>
+              </span>
+              <span class="legend-item">
+                <span class="legend-swatch-fg"></span>
+                <span>섹터 공포·탐욕 점수 (우측)</span>
+              </span>
+            </div>
+          </div>
+          <div class="chart-controls">
+            <div class="tf-segmented" id="sectorTfGroup" role="tablist" aria-label="섹터 차트 타임프레임">
+              <button type="button" class="tf-btn active" data-stf="1d">일</button>
+              <button type="button" class="tf-btn" data-stf="1w">주</button>
+              <button type="button" class="tf-btn" data-stf="1M">월</button>
+              <button type="button" class="tf-btn" data-stf="1Y">년</button>
+            </div>
+            <div class="zoom-group">
+              <button type="button" id="btnSecZoomOut" class="zoom-btn" title="축소">−</button>
+              <button type="button" id="btnSecZoomIn" class="zoom-btn" title="확대">+</button>
+              <button type="button" id="btnSecZoomReset" class="zoom-btn zoom-btn-reset" title="전체 보기">전체</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="sector-chart-stage" id="sectorChartStage">
+          <canvas id="sectorChartCanvas"></canvas>
+          <div id="sectorTooltip" class="chart-tooltip tabular-nums"></div>
+        </div>
+        <div class="chart-footer-bar">
+          <span id="sectorRangeLabel" class="chart-range-label tabular-nums">2006.01 ~ 2026.12</span>
+          <span>마우스 휠·핀치 확대/축소 · 드래그 이동</span>
+        </div>
+      </section>
+
+      <!-- 4. Selected Sector 8 Fixed Indicators -->
+      <section class="card">
+        <div class="indicators-header">
+          <h2 class="section-title" id="sectorIndTitle">반도체(SOXX) 구성 지표 (8개 고정)</h2>
+          <span class="active-count-pill tabular-nums">비율 고정 · 합계 100%</span>
+        </div>
+        <div class="indicator-grid" id="sectorIndicatorGrid"></div>
+      </section>
+    </div><!-- /#sectorView -->
 
     <!-- =======================================================
          Contrarian Community Sentiment View (커뮤니티 역지표)
@@ -4053,18 +4470,24 @@
         `).join('');
       }
 
-      // Primary Section Switcher ([거시지표 차트] | [커뮤니티 역지표])
+      // Primary Section Switcher ([거시지표 차트] | [섹터 매력도] | [커뮤니티 역지표])
       function switchPrimarySection(sec) {
         sentimentState.section = sec;
         document.querySelectorAll('.primary-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.section === sec));
         const isMacro = sec === 'macro';
+        const isSectors = sec === 'sectors';
+        const isSentiment = sec === 'sentiment';
         document.getElementById('macroSubSwitcher').classList.toggle('view-hidden', !isMacro);
         document.getElementById('macroView').classList.toggle('view-hidden', !isMacro);
-        document.getElementById('sentimentView').classList.toggle('view-hidden', isMacro);
+        document.getElementById('sectorView').classList.toggle('view-hidden', !isSectors);
+        document.getElementById('sentimentView').classList.toggle('view-hidden', !isSentiment);
         document.querySelector('.bottom-nav').classList.toggle('view-hidden', !isMacro);
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (isMacro) {
           requestAnimationFrame(() => drawChart());
+        } else if (isSectors) {
+          renderSectorBoard();
+          requestAnimationFrame(() => drawSectorChart());
         } else {
           renderSentimentDashboard();
         }
@@ -4122,8 +4545,828 @@
         }
       }
 
-      switchPrimarySection('macro');
       loadExternalSentimentIfPresent();
+
+      /* =========================================================
+         9. 8-Sector Attractiveness Board & 20Y Sector Chart Engine
+         ========================================================= */
+      const SECTOR_CONFIGS = [
+        {
+          id: 'soxx', name: '반도체', ticker: 'SOXX', cat: '성장 · AI·K-반도체',
+          priceStr: '$137.60', changeStr: '-6.59%',
+          anchors: SOXX_ANCHORS, seed: 51001, vol: 1.35, isSemi: true
+        },
+        {
+          id: 'xlk', name: '빅테크·IT', ticker: 'XLK', cat: '성장 · 소프트웨어/클라우드',
+          priceStr: '$160.14', changeStr: '-4.16%',
+          anchors: [
+            ['2006-01-03', 21.4], ['2007-10-31', 27.6], ['2008-11-20', 13.8], ['2009-12-31', 22.9],
+            ['2012-12-31', 28.8], ['2015-12-31', 42.8], ['2018-12-31', 61.9], ['2020-03-23', 70.4],
+            ['2021-12-31', 173.8], ['2022-10-14', 115.2], ['2023-12-29', 192.4], ['2024-12-31', 232.5],
+            ['2025-12-31', 152.0], ['2026-06-30', 214.0], ['2026-10-30', 182.5], ['2026-12-03', 167.09], ['2026-12-04', 160.14]
+          ], seed: 51002, vol: 1.15, isSemi: false
+        },
+        {
+          id: 'gld', name: '금 (골드)', ticker: 'GLD', cat: '안전자산 · 인플레 헤지',
+          priceStr: '$346.86', changeStr: '+1.18%',
+          anchors: [
+            ['2006-01-03', 53.1], ['2008-03-17', 99.1], ['2008-10-24', 70.2], ['2011-09-06', 184.5],
+            ['2015-12-31', 101.4], ['2018-12-31', 121.2], ['2020-08-06', 193.8], ['2022-10-20', 151.6],
+            ['2023-12-29', 191.1], ['2024-12-31', 242.1], ['2025-12-31', 318.0], ['2026-05-29', 514.17],
+            ['2026-11-25', 327.45], ['2026-12-03', 342.82], ['2026-12-04', 346.86]
+          ], seed: 51003, vol: 0.9, isSemi: false
+        },
+        {
+          id: 'xle', name: '에너지', ticker: 'XLE', cat: '인플레 · 원유/천연가스',
+          priceStr: '$62.83', changeStr: '-1.27%',
+          anchors: [
+            ['2006-01-03', 52.0], ['2008-05-20', 89.2], ['2009-03-09', 38.4], ['2014-06-20', 99.8],
+            ['2016-01-20', 51.2], ['2018-12-24', 54.0], ['2020-03-23', 23.6], ['2021-12-31', 55.5],
+            ['2022-11-15', 93.4], ['2023-12-29', 83.8], ['2024-12-31', 85.6], ['2025-12-31', 60.5],
+            ['2026-06-30', 68.4], ['2026-12-02', 63.64], ['2026-12-04', 62.83]
+          ], seed: 51004, vol: 1.15, isSemi: false
+        },
+        {
+          id: 'xlf', name: '금융', ticker: 'XLF', cat: '경기민감 · 고금리 수혜',
+          priceStr: '$56.45', changeStr: '-0.27%',
+          anchors: [
+            ['2006-01-03', 25.8], ['2007-05-30', 30.8], ['2009-03-06', 5.0], ['2012-12-31', 13.3],
+            ['2015-12-31', 19.3], ['2018-12-31', 23.8], ['2020-03-23', 17.6], ['2021-12-31', 39.0],
+            ['2022-10-14', 30.2], ['2023-12-29', 37.6], ['2024-12-31', 48.3], ['2025-12-31', 52.4],
+            ['2026-08-31', 58.2], ['2026-12-03', 56.60], ['2026-12-04', 56.45]
+          ], seed: 51005, vol: 0.95, isSemi: false
+        },
+        {
+          id: 'xli', name: '산업재', ticker: 'XLI', cat: '인프라 · 전력망/방산',
+          priceStr: '$170.65', changeStr: '-0.96%',
+          anchors: [
+            ['2006-01-03', 31.4], ['2007-10-31', 41.2], ['2009-03-09', 15.6], ['2013-12-31', 52.2],
+            ['2016-12-30', 62.2], ['2018-12-31', 64.4], ['2020-03-23', 48.8], ['2021-12-31', 105.8],
+            ['2022-09-30', 82.9], ['2023-12-29', 113.9], ['2024-12-31', 131.7], ['2025-12-31', 151.0],
+            ['2026-09-30', 176.2], ['2026-12-03', 172.30], ['2026-12-04', 170.65]
+          ], seed: 51006, vol: 0.95, isSemi: false
+        },
+        {
+          id: 'xlp', name: '필수소비재', ticker: 'XLP', cat: '경기방어 · 생활필수품',
+          priceStr: '$91.70', changeStr: '+0.03%',
+          anchors: [
+            ['2006-01-03', 23.4], ['2008-12-31', 23.8], ['2009-03-09', 19.3], ['2013-12-31', 42.9],
+            ['2016-12-30', 51.7], ['2018-12-31', 50.8], ['2020-03-23', 48.2], ['2021-12-31', 77.1],
+            ['2022-12-30', 74.5], ['2023-12-29', 72.0], ['2024-12-31', 78.6], ['2025-12-31', 84.5],
+            ['2026-09-30', 92.4], ['2026-12-03', 91.70], ['2026-12-04', 91.70]
+          ], seed: 51007, vol: 0.65, isSemi: false
+        },
+        {
+          id: 'xlv', name: '헬스케어', ticker: 'XLV', cat: '방어 · 제약/바이오',
+          priceStr: '$185.14', changeStr: '+1.44%',
+          anchors: [
+            ['2006-01-03', 31.8], ['2009-03-09', 21.8], ['2013-12-31', 55.4], ['2016-12-30', 68.9],
+            ['2018-12-31', 86.5], ['2020-03-23', 74.6], ['2021-12-31', 140.8], ['2022-12-30', 135.8],
+            ['2023-12-29', 136.4], ['2024-12-31', 137.5], ['2025-12-31', 158.0], ['2026-08-31', 176.5],
+            ['2026-12-03', 182.52], ['2026-12-04', 185.14]
+          ], seed: 51008, vol: 0.78, isSemi: false
+        }
+      ];
+
+      function buildAllSectorDatasets() {
+        const dates = DATA.qqq.daily.map(d => d.date);
+        const map = {};
+        SECTOR_CONFIGS.forEach(cfg => {
+          const prices = interpolateSeries(dates, cfg.anchors, cfg.seed, 0.01, cfg.vol);
+          const daily = buildMarketEngine(dates, prices, cfg.isSemi, cfg.seed + 500).map((row, i) => ({
+            ...row,
+            price: prices[i]
+          }));
+          map[cfg.id] = {
+            ...cfg,
+            daily,
+            todayScore: daily[daily.length - 1].score
+          };
+        });
+        return map;
+      }
+
+      let SECTOR_DATA = buildAllSectorDatasets();
+
+      const SECTOR_COLORS = {
+        soxx: '#3182F6',
+        xlk: '#6366F1',
+        gld: '#F59E0B',
+        xle: '#EA580C',
+        xlf: '#0EA5E9',
+        xli: '#64748B',
+        xlp: '#10B981',
+        xlv: '#F04452'
+      };
+
+      const sectorState = {
+        selectedId: 'soxx',
+        bumpPeriod: '1y',   // '1y' | '5y' | '20y'
+        timeframe: '1d',
+        viewStart: 0,
+        viewEnd: 1,
+        series: [],
+        hoverIndex: -1
+      };
+
+      function getSortedSectors() {
+        return Object.values(SECTOR_DATA).sort((a, b) => a.todayScore - b.todayScore);
+      }
+
+      function renderSectorBoard() {
+        const sorted = getSortedSectors();
+        const list = document.getElementById('sectorBoardList');
+        list.innerHTML = sorted.map((s, idx) => {
+          const g = getGrade(s.todayScore);
+          const isAct = s.id === sectorState.selectedId;
+          const col = SECTOR_COLORS[s.id] || '#3182F6';
+          const chgCol = String(s.changeStr).startsWith('+') ? '#F04452' : '#3182F6';
+          return `
+            <button type="button" class="sector-row ${isAct ? 'active' : ''}" data-secid="${s.id}" style="${isAct ? `border-color:${col};` : ''}">
+              <span class="sr-rank ${idx < 2 ? 'top' : ''} tabular-nums">${idx + 1}</span>
+              <div class="sr-name-wrap">
+                <span class="sr-name">
+                  <span class="sr-slot-dot" style="background:${col};"></span>
+                  ${s.name} <span class="sr-ticker">${s.ticker}</span>
+                </span>
+                <span class="sr-cat">${s.cat}</span>
+              </div>
+              <div class="sr-price-col tabular-nums">
+                <span class="sr-price">${s.priceStr}</span>
+                <span class="sr-chg" style="color:${chgCol};">${s.changeStr}</span>
+              </div>
+              <div class="sr-bar-wrap">
+                <div class="sr-mini-track">
+                  <div class="sr-mini-fill" style="width:${clamp(s.todayScore, 4, 100)}%;background:${scoreToStrokeColor(s.todayScore)};"></div>
+                </div>
+              </div>
+              <div class="sr-score-col tabular-nums">
+                <span class="sr-score-num" style="color:${g.color};">${s.todayScore.toFixed(1)}</span>
+                <span class="sr-grade-pill" style="background:${g.bg};color:${g.color};">${g.label} · ${g.action}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        renderBumpChart();
+        renderSelectedSectorDetails();
+      }
+
+      /* =========================================================
+         8-Sector Rank Change Bump Chart (1위~8위 순위 추이)
+         ========================================================= */
+      let bumpSnapshotPoints = [];
+
+      function buildBumpSnapshots(period) {
+        const refDaily = SECTOR_DATA.soxx.daily;
+        const n = refDaily.length;
+        const indices = [];
+
+        if (period === '1y') {
+          // Monthly snapshots over last ~12 months (10 points)
+          const startIdx = Math.max(0, n - 252);
+          const steps = 10;
+          for (let s = 0; s < steps; s++) {
+            indices.push(Math.round(startIdx + (s / (steps - 1)) * (n - 1 - startIdx)));
+          }
+        } else if (period === '5y') {
+          // Quarterly-ish snapshots over last ~5 years (10 points)
+          const startIdx = Math.max(0, n - 1260);
+          const steps = 10;
+          for (let s = 0; s < steps; s++) {
+            indices.push(Math.round(startIdx + (s / (steps - 1)) * (n - 1 - startIdx)));
+          }
+        } else {
+          // Yearly snapshots over 20 years (11 points: 2006, 2008, ..., 2026)
+          const steps = 11;
+          for (let s = 0; s < steps; s++) {
+            indices.push(Math.round((s / (steps - 1)) * (n - 1)));
+          }
+        }
+
+        const sectorIds = SECTOR_CONFIGS.map(c => c.id);
+        return indices.map(idx => {
+          const dt = refDaily[idx].date;
+          const label = period === '20y' ? dt.slice(0, 4) : dt.slice(2, 7).replace('-', '.');
+          const scores = sectorIds.map(id => ({
+            id,
+            score: SECTOR_DATA[id].daily[idx].score
+          })).sort((a, b) => a.score - b.score);
+
+          const ranks = {};
+          const scoreMap = {};
+          scores.forEach((item, rIdx) => {
+            ranks[item.id] = rIdx + 1; // 1 = lowest score (most attractive)
+            scoreMap[item.id] = item.score;
+          });
+          return { date: dt, label, ranks, scores: scoreMap };
+        });
+      }
+
+      function renderBumpChart() {
+        const snaps = buildBumpSnapshots(sectorState.bumpPeriod);
+        bumpSnapshotPoints = snaps;
+        const svg = document.getElementById('bumpSvg');
+        const sorted = getSortedSectors();
+
+        // Legend pills
+        document.getElementById('bumpLegendRow').innerHTML = sorted.map(s => `
+          <button type="button" class="bump-pill ${s.id === sectorState.selectedId ? 'active' : ''}" data-bsec="${s.id}">
+            <span class="sr-slot-dot" style="background:${SECTOR_COLORS[s.id]};margin-right:0;"></span>
+            <span>${s.name}</span>
+          </button>
+        `).join('');
+
+        const w = 760, h = 320;
+        const padL = 44, padR = 112, padT = 22, padB = 34;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        const xOf = (i) => padL + (i / Math.max(1, snaps.length - 1)) * plotW;
+        const yOf = (rank) => padT + ((rank - 1) / 7) * plotH;
+
+        let out = '';
+
+        // Horizontal rank gridlines (1위 ~ 8위)
+        for (let r = 1; r <= 8; r++) {
+          const y = yOf(r);
+          out += `
+            <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}"
+                  stroke="var(--border-light)" stroke-width="1" stroke-dasharray="${r === 1 || r === 8 ? '' : '3 3'}" opacity="0.7" />
+            <text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="700"
+                  fill="${r <= 2 ? '#3182F6' : (r >= 7 ? '#F04452' : 'var(--text-tertiary)')}">${r}위</text>
+          `;
+        }
+
+        // X-axis period labels
+        snaps.forEach((sn, i) => {
+          const x = xOf(i);
+          out += `<text x="${x.toFixed(1)}" y="${h - 10}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--text-tertiary)">${sn.label}</text>`;
+        });
+
+        // Draw non-selected lines first, then selected line on top
+        const order = SECTOR_CONFIGS.map(c => c.id).sort((a, b) => (a === sectorState.selectedId ? 1 : (b === sectorState.selectedId ? -1 : 0)));
+
+        order.forEach(id => {
+          const isSel = id === sectorState.selectedId;
+          const col = SECTOR_COLORS[id];
+          const sec = SECTOR_DATA[id];
+          const pts = snaps.map((sn, i) => [xOf(i), yOf(sn.ranks[id]), sn.ranks[id], sn.scores[id]]);
+
+          // Smooth cubic bezier path
+          let d = `M ${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+          for (let i = 0; i < pts.length - 1; i++) {
+            const [x0, y0] = pts[i];
+            const [x1, y1] = pts[i + 1];
+            const mx = (x0 + x1) / 2;
+            d += ` C ${mx.toFixed(1)} ${y0.toFixed(1)}, ${mx.toFixed(1)} ${y1.toFixed(1)}, ${x1.toFixed(1)} ${y1.toFixed(1)}`;
+          }
+
+          const op = isSel ? 1 : 0.22;
+          const sw = isSel ? 3.5 : 2;
+          const lastPt = pts[pts.length - 1];
+
+          out += `<g class="bump-series" data-bsec="${id}" opacity="${op}">`;
+          out += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" />`;
+
+          pts.forEach(([x, y, rk, sc], pIdx) => {
+            if (isSel) {
+              out += `
+                <circle class="bump-node" data-bsec="${id}" data-pidx="${pIdx}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="${col}" stroke="var(--bg-card)" stroke-width="2" />
+                <text x="${x.toFixed(1)}" y="${(y + 3.5).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#FFFFFF" pointer-events="none">${rk}</text>
+              `;
+            } else {
+              out += `<circle class="bump-node" data-bsec="${id}" data-pidx="${pIdx}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="${col}" />`;
+            }
+          });
+
+          // Right-side direct label
+          out += `
+            <text x="${(w - padR + 10).toFixed(1)}" y="${(lastPt[1] + 4).toFixed(1)}" font-size="${isSel ? 12 : 11}" font-weight="${isSel ? 800 : 600}" fill="${isSel ? col : 'var(--text-secondary)'}">
+              ${lastPt[2]}위 ${sec.name}
+            </text>
+          `;
+          out += `</g>`;
+        });
+
+        svg.innerHTML = out;
+      }
+
+      const bumpStage = document.getElementById('bumpStage');
+      const bumpTooltip = document.getElementById('bumpTooltip');
+
+      document.getElementById('bumpPeriodGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('.tf-btn');
+        if (!btn) return;
+        document.querySelectorAll('#bumpPeriodGroup .tf-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        sectorState.bumpPeriod = btn.dataset.bperiod;
+        bumpTooltip.classList.remove('visible');
+        renderBumpChart();
+      });
+
+      document.getElementById('bumpLegendRow').addEventListener('click', (e) => {
+        const pill = e.target.closest('.bump-pill');
+        if (!pill) return;
+        sectorState.selectedId = pill.dataset.bsec;
+        renderSectorBoard();
+      });
+
+      bumpStage.addEventListener('click', (e) => {
+        const g = e.target.closest('.bump-series');
+        if (!g) return;
+        sectorState.selectedId = g.dataset.bsec;
+        renderSectorBoard();
+      });
+
+      bumpStage.addEventListener('mousemove', (e) => {
+        const node = e.target.closest('.bump-node');
+        if (!node) { bumpTooltip.classList.remove('visible'); return; }
+        const id = node.dataset.bsec;
+        const pIdx = Number(node.dataset.pidx);
+        const sn = bumpSnapshotPoints[pIdx];
+        const sec = SECTOR_DATA[id];
+        if (!sn || !sec) return;
+        const rk = sn.ranks[id];
+        const sc = sn.scores[id];
+        const g = getGrade(sc);
+
+        bumpTooltip.innerHTML = `
+          <div class="tt-date">${sn.date}</div>
+          <div class="tt-row"><span class="tt-label" style="color:${SECTOR_COLORS[id]};font-weight:700;">● ${sec.name} (${sec.ticker})</span><span class="tt-val">${rk}위</span></div>
+          <div class="tt-row"><span class="tt-label">공포·탐욕 점수</span><span class="tt-val">${sc.toFixed(1)}점</span></div>
+          <div class="tt-badge"><span style="color:${g.color === '#4E5968' ? '#E5E8EB' : g.color};">${g.label}</span><span style="color:#B0B8C1;font-weight:500;">${g.action}</span></div>
+        `;
+        const rect = bumpStage.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        bumpTooltip.style.left = ((x + 195 < rect.width) ? (x + 12) : Math.max(8, x - 195)) + 'px';
+        bumpTooltip.style.top = clamp(y - 45, 8, Math.max(8, rect.height - 115)) + 'px';
+        bumpTooltip.classList.add('visible');
+      });
+
+      bumpStage.addEventListener('mouseleave', () => bumpTooltip.classList.remove('visible'));
+
+      /* =========================================================
+         Single-Sector 20Y Dual-Y Chart + Full Wheel/Drag/Pinch
+         ========================================================= */
+      function renderSelectedSectorDetails() {
+        const s = SECTOR_DATA[sectorState.selectedId];
+        if (!s) return;
+        document.getElementById('sectorChartTitle').textContent = `${s.name}(${s.ticker}) × 20년 공포·탐욕 추이`;
+        document.getElementById('sectorLegendPrice').textContent = `${s.ticker} 가격 (좌측, USD)`;
+        document.getElementById('sectorIndTitle').textContent = `${s.name}(${s.ticker}) 구성 지표 (8개 고정)`;
+
+        const latest = s.daily[s.daily.length - 1];
+        const metas = [
+          { name: 'VXN (시장 변동성)', desc: '공통 매크로 · 높을수록 공포', fmt: v => `${v.toFixed(2)} pt` },
+          { name: '하이일드 스프레드', desc: '공통 매크로 · 높을수록 공포', fmt: v => `${v.toFixed(2)}%` },
+          { name: '안전자산 선호도', desc: `${s.ticker} vs 미국채 20일 수익률 차`, fmt: v => `${v >= 0 ? '+' : ''}${v.toFixed(2)}%p` },
+          { name: '풋/콜 옵션 비율', desc: `${s.ticker} 헤지 심리 · 높을수록 공포`, fmt: v => v.toFixed(2) },
+          { name: '장단기 금리차', desc: '미국채 10년물 − 2년물', fmt: v => `${v >= 0 ? '+' : ''}${v.toFixed(2)}%p` },
+          { name: '미국 달러 인덱스', desc: 'DXY 강세 시 유동성 위축·공포', fmt: v => v.toFixed(2) },
+          { name: '200일 이동평균선 이격도', desc: `${s.ticker} 장기 추세 대비 과열·침체`, fmt: v => `${v >= 0 ? '+' : ''}${v.toFixed(2)}%` },
+          { name: 'RSI (14일)', desc: `${s.ticker} 단기 과매수·과매도 모멘텀`, fmt: v => v.toFixed(1) }
+        ];
+
+        document.getElementById('sectorIndicatorGrid').innerHTML = metas.map((m, i) => {
+          const sc = latest.scores[i];
+          const contrib = sc * FIXED_WEIGHTS[i];
+          const g = getGrade(sc);
+          return `
+            <div class="ind-card">
+              <div class="ind-top">
+                <div>
+                  <div class="ind-name">${m.name}</div>
+                  <div class="ind-desc">${m.desc}</div>
+                </div>
+                <span class="ind-weight-pill tabular-nums">비중 ${FIXED_PCTS[i]}</span>
+              </div>
+              <div class="ind-metrics tabular-nums">
+                <span class="ind-raw">${m.fmt(latest.raw[i])}</span>
+                <span class="ind-score-group">
+                  <span class="ind-contrib">기여 ${contrib.toFixed(1)}점</span>
+                  <span class="ind-score-pill" style="background:${g.bg};color:${g.color};">${sc.toFixed(0)}점</span>
+                </span>
+              </div>
+              <div class="ind-bar-track">
+                <div class="ind-bar-fill" style="width:${clamp(sc, 0, 100)}%;background:${scoreToStrokeColor(sc)};"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        rebuildSectorSeries(false);
+      }
+
+      function aggregateSectorDaily(daily, tf) {
+        if (tf === '1d') return daily;
+        const buckets = new Map();
+        for (let i = 0; i < daily.length; i++) {
+          const d = daily[i];
+          let key;
+          if (tf === '1w') {
+            const dt = new Date(d.date + 'T00:00:00Z');
+            const day = dt.getUTCDay() || 7;
+            dt.setUTCDate(dt.getUTCDate() - day + 1);
+            key = dt.toISOString().slice(0, 10);
+          } else if (tf === '1M') {
+            key = d.date.slice(0, 7);
+          } else {
+            key = d.date.slice(0, 4);
+          }
+          buckets.set(key, {
+            date: d.date,
+            label: tf === '1Y' ? d.date.slice(0, 4) + '년' : (tf === '1M' ? d.date.slice(0, 7).replace('-', '.') : d.label),
+            price: d.price,
+            score: d.score
+          });
+        }
+        return Array.from(buckets.values());
+      }
+
+      function rebuildSectorSeries(resetZoom) {
+        const s = SECTOR_DATA[sectorState.selectedId];
+        if (!s) return;
+        sectorState.series = aggregateSectorDaily(s.daily, sectorState.timeframe);
+        const len = sectorState.series.length;
+        if (resetZoom || sectorState.viewEnd <= 1 || sectorState.viewEnd >= len) {
+          sectorState.viewStart = 0;
+          sectorState.viewEnd = Math.max(1, len - 1);
+        } else {
+          sectorState.viewStart = clamp(sectorState.viewStart, 0, Math.max(0, len - 2));
+          sectorState.viewEnd = clamp(sectorState.viewEnd, sectorState.viewStart + 1, Math.max(1, len - 1));
+        }
+        drawSectorChart();
+      }
+
+      const secCanvas = document.getElementById('sectorChartCanvas');
+      const secCtx = secCanvas.getContext('2d');
+      const secStage = document.getElementById('sectorChartStage');
+      const secTooltip = document.getElementById('sectorTooltip');
+
+      function drawSectorChart() {
+        const rect = secStage.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = Math.floor(rect.width);
+        const h = Math.floor(rect.height);
+        if (secCanvas.width !== Math.floor(w * dpr) || secCanvas.height !== Math.floor(h * dpr)) {
+          secCanvas.width = Math.floor(w * dpr);
+          secCanvas.height = Math.floor(h * dpr);
+        }
+        secCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        secCtx.clearRect(0, 0, w, h);
+
+        const data = sectorState.series;
+        if (!data || data.length < 2) return;
+        const iStart = Math.max(0, Math.floor(sectorState.viewStart));
+        const iEnd = Math.min(data.length - 1, Math.ceil(sectorState.viewEnd));
+        const visibleCount = Math.max(1, iEnd - iStart);
+        const pad = getChartLayout(w, h);
+        const step = Math.max(1, Math.floor(visibleCount / 420));
+
+        document.getElementById('sectorRangeLabel').textContent = `${data[iStart].label} ~ ${data[iEnd].label}`;
+
+        let minP = Infinity, maxP = -Infinity;
+        for (let i = iStart; i <= iEnd; i++) {
+          if (data[i].price < minP) minP = data[i].price;
+          if (data[i].price > maxP) maxP = data[i].price;
+        }
+        const pSpan = Math.max(1, maxP - minP);
+        const pLo = Math.max(0, minP - pSpan * 0.1);
+        const pHi = maxP + pSpan * 0.1;
+
+        const xOf = (idx) => pad.left + ((idx - sectorState.viewStart) / Math.max(1, sectorState.viewEnd - sectorState.viewStart)) * pad.plotW;
+        const yPrice = (val) => pad.top + (1 - (val - pLo) / (pHi - pLo)) * pad.plotH;
+        const yScore = (val) => pad.top + (1 - clamp(val, 0, 100) / 100) * pad.plotH;
+
+        secCtx.save();
+        secCtx.font = '600 11px Inter, sans-serif';
+        [0, 20, 40, 60, 80, 100].forEach(tick => {
+          const y = Math.round(yScore(tick)) + 0.5;
+          secCtx.beginPath();
+          secCtx.strokeStyle = (tick === 20 || tick === 80) ? 'rgba(229, 232, 235, 0.95)' : 'rgba(242, 244, 246, 0.95)';
+          secCtx.setLineDash(tick === 20 || tick === 80 ? [4, 4] : []);
+          secCtx.lineWidth = 1;
+          secCtx.moveTo(pad.left, y);
+          secCtx.lineTo(w - pad.right, y);
+          secCtx.stroke();
+
+          secCtx.fillStyle = tick <= 20 ? '#3182F6' : (tick >= 80 ? '#F04452' : '#8B95A1');
+          secCtx.textAlign = 'left';
+          secCtx.textBaseline = 'middle';
+          secCtx.fillText(String(tick), w - pad.right + 7, y);
+
+          const pVal = pLo + (tick / 100) * (pHi - pLo);
+          secCtx.fillStyle = '#8B95A1';
+          secCtx.textAlign = 'right';
+          secCtx.fillText('$' + (pSpan < 20 ? pVal.toFixed(1) : Math.round(pVal)), pad.left - 7, y);
+        });
+        secCtx.restore();
+
+        secCtx.save();
+        secCtx.beginPath();
+        secCtx.rect(pad.left, pad.top - 4, pad.plotW, pad.plotH + 8);
+        secCtx.clip();
+
+        if (sectorState.timeframe !== '1Y') {
+          EVENTS.forEach(ev => {
+            let bestIdx = -1;
+            for (let i = iStart; i <= iEnd; i++) {
+              if (data[i].date >= ev.date) { bestIdx = i; break; }
+            }
+            if (bestIdx >= iStart && bestIdx <= iEnd) {
+              const ex = xOf(bestIdx);
+              secCtx.save();
+              secCtx.beginPath();
+              secCtx.setLineDash([3, 3]);
+              secCtx.strokeStyle = 'rgba(139, 149, 161, 0.35)';
+              secCtx.lineWidth = 1;
+              secCtx.moveTo(ex, pad.top);
+              secCtx.lineTo(ex, pad.top + pad.plotH);
+              secCtx.stroke();
+              secCtx.setLineDash([]);
+              secCtx.font = '600 10px Inter, sans-serif';
+              const tw = secCtx.measureText(ev.text).width + 10;
+              const bx = clamp(ex - tw / 2, pad.left + 4, w - pad.right - tw - 4);
+              secCtx.fillStyle = 'rgba(242, 244, 246, 0.92)';
+              roundRect(secCtx, bx, pad.top + 2, tw, 18, 6);
+              secCtx.fill();
+              secCtx.fillStyle = '#6B7684';
+              secCtx.textAlign = 'center';
+              secCtx.textBaseline = 'middle';
+              secCtx.fillText(ev.text, bx + tw / 2, pad.top + 11);
+              secCtx.restore();
+            }
+          });
+        }
+
+        secCtx.beginPath();
+        let firstX = null, lastX = null;
+        for (let i = iStart; i <= iEnd; i += step) {
+          const x = xOf(i), y = yPrice(data[i].price);
+          if (firstX === null) { secCtx.moveTo(x, y); firstX = x; } else secCtx.lineTo(x, y);
+          lastX = x;
+        }
+        if ((iEnd - iStart) % step !== 0) { lastX = xOf(iEnd); secCtx.lineTo(lastX, yPrice(data[iEnd].price)); }
+        if (firstX !== null && lastX !== null) {
+          secCtx.save();
+          secCtx.lineTo(lastX, pad.top + pad.plotH);
+          secCtx.lineTo(firstX, pad.top + pad.plotH);
+          secCtx.closePath();
+          const g = secCtx.createLinearGradient(0, pad.top, 0, pad.top + pad.plotH);
+          g.addColorStop(0, 'rgba(139, 149, 161, 0.16)');
+          g.addColorStop(1, 'rgba(139, 149, 161, 0.01)');
+          secCtx.fillStyle = g;
+          secCtx.fill();
+          secCtx.restore();
+        }
+
+        secCtx.beginPath();
+        for (let i = iStart; i <= iEnd; i += step) {
+          const x = xOf(i), y = yPrice(data[i].price);
+          if (i === iStart) secCtx.moveTo(x, y); else secCtx.lineTo(x, y);
+        }
+        if ((iEnd - iStart) % step !== 0) secCtx.lineTo(xOf(iEnd), yPrice(data[iEnd].price));
+        secCtx.strokeStyle = '#9CA3AF';
+        secCtx.lineWidth = 1.6;
+        secCtx.stroke();
+
+        secCtx.lineWidth = 2.3;
+        secCtx.lineCap = 'round';
+        let prevIdx = iStart;
+        for (let i = iStart + step; i <= iEnd; i += step) {
+          const s0 = data[prevIdx].score, s1 = data[i].score;
+          secCtx.beginPath();
+          secCtx.strokeStyle = scoreToStrokeColor((s0 + s1) / 2);
+          secCtx.moveTo(xOf(prevIdx), yScore(s0));
+          secCtx.lineTo(xOf(i), yScore(s1));
+          secCtx.stroke();
+          prevIdx = i;
+        }
+        if (prevIdx < iEnd) {
+          secCtx.beginPath();
+          secCtx.strokeStyle = scoreToStrokeColor((data[prevIdx].score + data[iEnd].score) / 2);
+          secCtx.moveTo(xOf(prevIdx), yScore(data[prevIdx].score));
+          secCtx.lineTo(xOf(iEnd), yScore(data[iEnd].score));
+          secCtx.stroke();
+        }
+
+        if (sectorState.hoverIndex >= iStart && sectorState.hoverIndex <= iEnd) {
+          const pt = data[sectorState.hoverIndex];
+          const hx = xOf(sectorState.hoverIndex);
+          secCtx.save();
+          secCtx.beginPath();
+          secCtx.setLineDash([3, 3]);
+          secCtx.strokeStyle = 'rgba(25, 31, 40, 0.35)';
+          secCtx.lineWidth = 1;
+          secCtx.moveTo(hx, pad.top);
+          secCtx.lineTo(hx, pad.top + pad.plotH);
+          secCtx.stroke();
+          secCtx.setLineDash([]);
+          secCtx.beginPath();
+          secCtx.arc(hx, yPrice(pt.price), 4.5, 0, Math.PI * 2);
+          secCtx.fillStyle = '#FFFFFF';
+          secCtx.fill();
+          secCtx.lineWidth = 2.2;
+          secCtx.strokeStyle = '#6B7684';
+          secCtx.stroke();
+          secCtx.beginPath();
+          secCtx.arc(hx, yScore(pt.score), 5.5, 0, Math.PI * 2);
+          secCtx.fillStyle = '#FFFFFF';
+          secCtx.fill();
+          secCtx.lineWidth = 2.8;
+          secCtx.strokeStyle = scoreToStrokeColor(pt.score);
+          secCtx.stroke();
+          secCtx.restore();
+        }
+        secCtx.restore();
+
+        secCtx.save();
+        secCtx.font = '600 11px Inter, sans-serif';
+        secCtx.fillStyle = '#8B95A1';
+        secCtx.textAlign = 'center';
+        secCtx.textBaseline = 'top';
+        const labelSlots = w < 520 ? 4 : 6;
+        for (let s = 0; s < labelSlots; s++) {
+          const frac = labelSlots === 1 ? 0.5 : s / (labelSlots - 1);
+          const idx = Math.round(iStart + frac * (iEnd - iStart));
+          const x = clamp(xOf(idx), pad.left + 26, w - pad.right - 26);
+          const rawLabel = data[idx].label;
+          const shortLabel = sectorState.timeframe === '1Y' ? rawLabel : (visibleCount > 450 ? rawLabel.slice(0, 7) : rawLabel);
+          secCtx.fillText(shortLabel, x, pad.top + pad.plotH + 9);
+        }
+        secCtx.restore();
+      }
+
+      function zoomSector(factor, anchorFrac) {
+        const len = sectorState.series.length;
+        if (len < 3) return;
+        const span = sectorState.viewEnd - sectorState.viewStart;
+        const minSpan = Math.min(len - 1, sectorState.timeframe === '1Y' ? 3 : 12);
+        const newSpan = clamp(span * factor, minSpan, len - 1);
+        const anchorIdx = sectorState.viewStart + span * anchorFrac;
+        let ns = anchorIdx - newSpan * anchorFrac;
+        let ne = ns + newSpan;
+        if (ns < 0) { ne -= ns; ns = 0; }
+        if (ne > len - 1) { ns -= (ne - (len - 1)); ne = len - 1; }
+        sectorState.viewStart = Math.max(0, ns);
+        sectorState.viewEnd = Math.min(len - 1, ne);
+        drawSectorChart();
+      }
+
+      function panSector(dx) {
+        const len = sectorState.series.length;
+        if (len < 3) return;
+        const rect = secStage.getBoundingClientRect();
+        const pad = getChartLayout(rect.width, rect.height);
+        const span = sectorState.viewEnd - sectorState.viewStart;
+        const deltaIdx = -(dx / Math.max(1, pad.plotW)) * span;
+        let ns = sectorState.viewStart + deltaIdx;
+        let ne = sectorState.viewEnd + deltaIdx;
+        const maxIdx = len - 1;
+        if (ns < 0) { ne -= ns; ns = 0; }
+        if (ne > maxIdx) { ns -= (ne - maxIdx); ne = maxIdx; }
+        sectorState.viewStart = Math.max(0, ns);
+        sectorState.viewEnd = Math.min(maxIdx, ne);
+        drawSectorChart();
+      }
+
+      function updateSectorHover(clientX, clientY) {
+        const base = sectorState.series;
+        if (!base || base.length < 2) return;
+        const rect = secStage.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const pad = getChartLayout(rect.width, rect.height);
+        if (x < pad.left || x > rect.width - pad.right) {
+          sectorState.hoverIndex = -1;
+          secTooltip.classList.remove('visible');
+          drawSectorChart();
+          return;
+        }
+        const frac = (x - pad.left) / Math.max(1, pad.plotW);
+        const idx = clamp(Math.round(sectorState.viewStart + frac * (sectorState.viewEnd - sectorState.viewStart)), 0, base.length - 1);
+        sectorState.hoverIndex = idx;
+        const pt = base[idx];
+        const s = SECTOR_DATA[sectorState.selectedId];
+        const g = getGrade(pt.score);
+        secTooltip.innerHTML = `
+          <div class="tt-date">${pt.date}</div>
+          <div class="tt-row"><span class="tt-label">${s.name} (${s.ticker})</span><span class="tt-val">$${pt.price.toFixed(2)}</span></div>
+          <div class="tt-row"><span class="tt-label">공포·탐욕</span><span class="tt-val" style="color:${g.color === '#4E5968' ? '#D1D6DB' : g.color};">${pt.score.toFixed(1)}점</span></div>
+          <div class="tt-badge"><span style="color:${g.color === '#4E5968' ? '#E5E8EB' : g.color};">${g.label}</span><span style="color:#B0B8C1;font-weight:500;">${g.action}</span></div>
+        `;
+        const ttW = 190;
+        secTooltip.style.left = ((x + ttW + 16 < rect.width) ? (x + 12) : Math.max(8, x - ttW - 12)) + 'px';
+        secTooltip.style.top = clamp((clientY - rect.top) - 55, 10, rect.height - 115) + 'px';
+        secTooltip.classList.add('visible');
+        drawSectorChart();
+      }
+
+      document.getElementById('sectorBoardList').addEventListener('click', (e) => {
+        const row = e.target.closest('.sector-row');
+        if (!row) return;
+        sectorState.selectedId = row.dataset.secid;
+        sectorState.hoverIndex = -1;
+        secTooltip.classList.remove('visible');
+        renderSectorBoard();
+      });
+
+      document.querySelectorAll('#sectorTfGroup .tf-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#sectorTfGroup .tf-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          sectorState.timeframe = btn.dataset.stf;
+          rebuildSectorSeries(true);
+        });
+      });
+
+      document.getElementById('btnSecZoomIn').addEventListener('click', () => zoomSector(0.7, 0.5));
+      document.getElementById('btnSecZoomOut').addEventListener('click', () => zoomSector(1.42, 0.5));
+      document.getElementById('btnSecZoomReset').addEventListener('click', () => {
+        sectorState.viewStart = 0;
+        sectorState.viewEnd = Math.max(1, sectorState.series.length - 1);
+        drawSectorChart();
+      });
+
+      // Full Wheel Zoom + Trackpad Pan + Mouse Drag + Mobile Touch Pan & Pinch Zoom
+      secStage.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 2) {
+          panSector(-e.deltaX);
+          secTooltip.classList.remove('visible');
+          return;
+        }
+        const rect = secStage.getBoundingClientRect();
+        const pad = getChartLayout(rect.width, rect.height);
+        const frac = clamp((e.clientX - rect.left - pad.left) / Math.max(1, pad.plotW), 0, 1);
+        zoomSector(e.deltaY > 0 ? 1.2 : 0.82, frac);
+      }, { passive: false });
+
+      let secDrag = false, secLastX = 0;
+      secStage.addEventListener('mousedown', (e) => { secDrag = true; secLastX = e.clientX; });
+      window.addEventListener('mousemove', (e) => {
+        if (secDrag) {
+          panSector(e.clientX - secLastX);
+          secLastX = e.clientX;
+          sectorState.hoverIndex = -1;
+          secTooltip.classList.remove('visible');
+        }
+      });
+      window.addEventListener('mouseup', () => { secDrag = false; });
+      secStage.addEventListener('mousemove', (e) => { if (!secDrag) updateSectorHover(e.clientX, e.clientY); });
+      secStage.addEventListener('mouseleave', () => { if (!secDrag) { sectorState.hoverIndex = -1; secTooltip.classList.remove('visible'); drawSectorChart(); } });
+
+      let secTouchMode = null, secPrevTouchX = 0, secPrevPinch = 0;
+      secStage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          secTouchMode = 'pan';
+          secPrevTouchX = e.touches[0].clientX;
+          updateSectorHover(e.touches[0].clientX, e.touches[0].clientY);
+        } else if (e.touches.length === 2) {
+          secTouchMode = 'pinch';
+          sectorState.hoverIndex = -1;
+          secTooltip.classList.remove('visible');
+          secPrevPinch = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+        }
+      }, { passive: true });
+
+      secStage.addEventListener('touchmove', (e) => {
+        if (secTouchMode === 'pan' && e.touches.length === 1) {
+          const dx = e.touches[0].clientX - secPrevTouchX;
+          secPrevTouchX = e.touches[0].clientX;
+          if (Math.abs(dx) > 1.5) {
+            e.preventDefault();
+            panSector(dx);
+            sectorState.hoverIndex = -1;
+            secTooltip.classList.remove('visible');
+          }
+        } else if (secTouchMode === 'pinch' && e.touches.length === 2) {
+          e.preventDefault();
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          if (secPrevPinch > 10 && dist > 10) {
+            const rect = secStage.getBoundingClientRect();
+            const pad = getChartLayout(rect.width, rect.height);
+            const midX = (e.touches[0].clientX + e.touches[1].clientX) / 2;
+            const frac = clamp((midX - rect.left - pad.left) / Math.max(1, pad.plotW), 0, 1);
+            zoomSector(secPrevPinch / dist, frac);
+          }
+          secPrevPinch = dist;
+        }
+      }, { passive: false });
+
+      secStage.addEventListener('touchend', () => { secTouchMode = null; });
+      window.addEventListener('resize', () => { if (sentimentState.section === 'sectors') drawSectorChart(); });
+
+      switchPrimarySection('sectors');
+
 
     })();
   </script>
