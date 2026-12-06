@@ -4529,16 +4529,22 @@
           const live = await res.json();
           if (live && live.all && typeof live.all.frenzyIndex === 'number') {
             ['all', 'global', 'kr'].forEach(k => {
-              if (live[k] && typeof live[k].frenzyIndex === 'number') {
-                SENTIMENT_DATA[k].frenzyIndex = live[k].frenzyIndex;
-                SENTIMENT_DATA[k].tempC = live[k].tempC;
-                if (live[k].topKeywords && live[k].topKeywords.length) SENTIMENT_DATA[k].topKeywords = live[k].topKeywords;
+              const srcObj = live[k];
+              if (srcObj && typeof srcObj.frenzyIndex === 'number') {
+                SENTIMENT_DATA[k].frenzyIndex = srcObj.frenzyIndex;
+                SENTIMENT_DATA[k].tempC = srcObj.tempC;
+                if (srcObj.statusText) SENTIMENT_DATA[k].statusText = srcObj.statusText;
+                if (srcObj.tempBadge) SENTIMENT_DATA[k].tempBadge = srcObj.tempBadge;
+                if (Array.isArray(srcObj.topKeywords) && srcObj.topKeywords.length) SENTIMENT_DATA[k].topKeywords = srcObj.topKeywords;
+                if (Array.isArray(srcObj.spark24h) && srcObj.spark24h.length >= 2) SENTIMENT_DATA[k].spark24h = srcObj.spark24h;
+                if (Array.isArray(srcObj.brain) && srcObj.brain.length >= 3) SENTIMENT_DATA[k].brain = srcObj.brain;
+                if (Array.isArray(srcObj.trending) && srcObj.trending.length >= 1) SENTIMENT_DATA[k].trending = srcObj.trending;
               }
             });
             if (live.updatedAt) {
-              document.getElementById('sentimentUpdated').textContent = `${live.updatedAt} 자동 갱신`;
+              document.getElementById('sentimentUpdated').textContent = `${live.updatedAt} · 매시간 자동 갱신`;
             }
-            if (sentimentState.section === 'sentiment') renderSentimentDashboard();
+            renderSentimentDashboard();
           }
         } catch (err) {
           // Keep built-in mock dataset when offline
