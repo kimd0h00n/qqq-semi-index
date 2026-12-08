@@ -4073,13 +4073,23 @@
         if (e.target === installModal) installModal.classList.remove('open');
       });
 
+      const MACRO_REFRESH_MS = 60 * 60 * 1000;
+      let lastMacroUpdatedAt = null;
+      let lastMacroFetchTs = 0;
+      let isLoadingMacroData = false;
+
       async function loadExternalDataIfPresent() {
+        if (isLoadingMacroData) return;
+        isLoadingMacroData = true;
         try {
           if (window.location.protocol === 'file:' || window.location.protocol === 'about:' || window.location.protocol === 'data:') return;
-          const res = await fetch('./data.json', { cache: 'no-store' });
+          const res = await fetch(`./data.json?t=${Date.now()}`, { cache: 'no-store' });
           if (!res.ok) return;
           const live = await res.json();
+          lastMacroFetchTs = Date.now();
           if (live && live.qqq && Array.isArray(live.qqq.daily) && live.qqq.daily.length > 50 && live.semi && Array.isArray(live.semi.daily)) {
+            if (live.updatedAt && live.updatedAt === lastMacroUpdatedAt) return;
+            lastMacroUpdatedAt = live.updatedAt || null;
             DATA = {
               qqq: {
                 daily: live.qqq.daily,
@@ -4099,7 +4109,7 @@
             };
             if (live.tickers) {
               TICKER_SNAPSHOT = {
-                latestDate: live.updatedAt ? `${live.updatedAt} 자동 갱신` : (live.latestDate || TICKER_SNAPSHOT.latestDate),
+                latestDate: live.updatedAt ? `${live.updatedAt} · 매시간 자동 갱신` : (live.latestDate || TICKER_SNAPSHOT.latestDate),
                 qqq: live.tickers.qqq || TICKER_SNAPSHOT.qqq,
                 soxx: live.tickers.soxx || TICKER_SNAPSHOT.soxx,
                 sec: live.tickers.sec || TICKER_SNAPSHOT.sec,
@@ -4116,6 +4126,8 @@
           }
         } catch (err) {
           // Offline or preview environment without data.json: keep built-in dataset
+        } finally {
+          isLoadingMacroData = false;
         }
       }
 
@@ -4127,6 +4139,19 @@
       renderPulseNews();
       rebuildSeries(true);
       loadExternalDataIfPresent();
+
+      // Auto-refresh macro data every 1 hour while open or returning to tab
+      setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          loadExternalDataIfPresent();
+        }
+      }, MACRO_REFRESH_MS);
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && Date.now() - lastMacroFetchTs >= MACRO_REFRESH_MS) {
+          loadExternalDataIfPresent();
+        }
+      });
 
       /* =========================================================
          8. Contrarian Community Sentiment Data & 4 Widgets
@@ -4484,6 +4509,9 @@
         document.querySelector('.bottom-nav').classList.toggle('view-hidden', !isMacro);
         window.scrollTo({ top: 0, behavior: 'smooth' });
         if (isMacro) {
+          if (Date.now() - lastMacroFetchTs >= MACRO_REFRESH_MS) {
+            loadExternalDataIfPresent();
+          }
           requestAnimationFrame(() => drawChart());
         } else if (isSectors) {
           renderSectorBoard();

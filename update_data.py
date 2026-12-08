@@ -20,7 +20,17 @@ FIXED_WEIGHTS = [12 / 89, 12 / 89, 11 / 89, 11 / 89, 10 / 89, 10 / 89, 12 / 89, 
 
 
 def clamp(val: float, lo: float, hi: float) -> float:
-    return max(lo, min(hi, float(val)))
+    v = float(val)
+    if not math.isfinite(v):
+        return lo
+    return max(lo, min(hi, v))
+
+
+def safe_round(val: float, ndigits: int = 2, default: float = 0.0) -> float:
+    v = float(val)
+    if not math.isfinite(v):
+        return default
+    return round(v, ndigits)
 
 
 def fetch_fred_series(series_id: str) -> pd.Series:
@@ -88,8 +98,8 @@ def build_market_rows(
     is_semi: bool,
 ) -> list:
     p = df[price_col]
-    sma200 = p.rolling(200, min_periods=20).mean()
-    sma200_disp = ((p / sma200) - 1.0) * 100.0
+    sma200 = p.rolling(200, min_periods=1).mean()
+    sma200_disp = (((p / sma200) - 1.0) * 100.0).replace([np.inf, -np.inf], np.nan).fillna(0.0)
     rsi14 = compute_rsi14(p)
 
     ret20 = p.pct_change(20).fillna(0.0) * 100.0
@@ -106,14 +116,14 @@ def build_market_rows(
     sliced = df[df.index >= cutoff]
 
     for dt in sliced.index:
-        vxn_v = round(float(vxn.loc[dt]), 2)
-        hy_v = round(float(df.loc[dt, "hy"]), 2)
-        sh_v = round(float(safe_haven.loc[dt]), 2)
-        pc_v = round(float(put_call.loc[dt]), 2)
-        ys_v = round(float(df.loc[dt, "ys"]), 2)
-        dxy_v = round(float(df.loc[dt, "dxy"]), 2)
-        disp_v = round(float(sma200_disp.loc[dt]), 2)
-        rsi_v = round(float(rsi14.loc[dt]), 1)
+        vxn_v = safe_round(vxn.loc[dt], 2)
+        hy_v = safe_round(df.loc[dt, "hy"], 2)
+        sh_v = safe_round(safe_haven.loc[dt], 2)
+        pc_v = safe_round(put_call.loc[dt], 2)
+        ys_v = safe_round(df.loc[dt, "ys"], 2)
+        dxy_v = safe_round(df.loc[dt, "dxy"], 2)
+        disp_v = safe_round(sma200_disp.loc[dt], 2)
+        rsi_v = safe_round(rsi14.loc[dt], 1, default=50.0)
 
         scores = [
             clamp(100.0 - ((vxn_v - (14.0 if is_semi else 13.0)) / (32.0 if is_semi else 31.0)) * 100.0, 0.0, 100.0),
@@ -224,7 +234,7 @@ def main():
     }
 
     with open("data.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(payload, f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
 
     print(f"Saved data.json successfully (updatedAt={updated_at}, QQQ={payload['qqq']['todayScore']}, SEMI={payload['semi']['todayScore']})")
 
