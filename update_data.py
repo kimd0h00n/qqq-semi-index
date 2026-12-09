@@ -316,6 +316,8 @@ def _clean_rss_title(raw_title: str, source_name: str) -> tuple:
             title = head.strip()
             if not src:
                 src = tail.strip()
+    if src.startswith(("http://", "https://")):
+        src = re.sub(r"^https?://(www\.)?", "", src).split("/")[0]
     return title, (src or "Google News")
 
 
@@ -481,9 +483,22 @@ def build_pulse_payload(
         "SOXX OR Nvidia OR semiconductor stocks OR HBM when:2d",
         "en-US", "US", "global", kst, limit=4,
     )
-    # Keep a balanced mix of Korean semi ('kr') and global semi ('global') headlines
-    semi_combined = semi_kr[:8] + semi_global[:6] + semi_en[:3]
-    semi_news = _dedupe_and_select(semi_combined, is_semi=True, max_items=6)
+    # Guarantee a balanced mix of Korean semi ('kr') and global semi ('global') headlines
+    kr_top = _dedupe_and_select(semi_kr, is_semi=True, max_items=3)
+    global_top = _dedupe_and_select(semi_global + semi_en, is_semi=True, max_items=6)
+    seen_titles = {re.sub(r"[^0-9a-zA-Z가-힣]", "", n["title"].lower())[:22] for n in kr_top}
+    merged_semi = list(kr_top)
+    for g in global_top:
+        key = re.sub(r"[^0-9a-zA-Z가-힣]", "", g["title"].lower())[:22]
+        if key in seen_titles:
+            continue
+        seen_titles.add(key)
+        merged_semi.append(g)
+        if len(merged_semi) >= 6:
+            break
+    for idx, item in enumerate(merged_semi, 1):
+        item["id"] = f"s{idx}"
+    semi_news = merged_semi
 
     def _build_market_pulse(is_semi: bool, latest: dict, news_items: list) -> dict:
         score = float(latest["score"])
