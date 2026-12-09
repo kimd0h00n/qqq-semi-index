@@ -1160,6 +1160,32 @@
       margin-right: 6px;
     }
 
+    .news-origin-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      align-self: flex-start;
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--blue-main);
+      text-decoration: none;
+      padding: 4px 2px;
+    }
+
+    .news-origin-link:hover {
+      text-decoration: underline;
+    }
+
+    .news-empty {
+      font-size: 13px;
+      color: var(--text-tertiary);
+      text-align: center;
+      padding: 18px 12px;
+      background: var(--bg-subtle);
+      border-radius: 12px;
+    }
+
     /* Native-Style Bottom Tab Navigation */
     .bottom-nav {
       position: fixed;
@@ -3173,7 +3199,7 @@
       /* =========================================================
          4. Upgraded Market Pulse Content (Briefing + D-Day + Debate)
          ========================================================= */
-      const PULSE_CONTENT = {
+      let PULSE_CONTENT = {
         qqq: {
           briefingTitle: '오늘의 나스닥 3초 시황 브리핑',
           mood: '공포 우세 · 악재 3 / 반등재료 1',
@@ -3431,6 +3457,15 @@
         }).join('');
       }
 
+      function escapeHtml(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
       function renderPulseNews() {
         const content = PULSE_CONTENT[state.market];
         document.getElementById('briefingTitle').textContent = content.briefingTitle;
@@ -3438,24 +3473,24 @@
 
         document.getElementById('briefingLines').innerHTML = content.lines.map(l => `
           <div class="briefing-line">
-            <span class="b-dot" style="background:${l.color};"></span>
-            <span>${l.text}</span>
+            <span class="b-dot" style="background:${escapeHtml(l.color)};"></span>
+            <span>${escapeHtml(l.text)}</span>
           </div>
         `).join('');
 
         document.getElementById('catalystStrip').innerHTML = content.catalysts.map(c => `
           <div class="catalyst-card">
             <div class="cat-top tabular-nums">
-              <span class="dday-badge ${c.urgent ? 'urgent' : ''}">${c.dday}</span>
-              <span class="cat-date">${c.date}</span>
+              <span class="dday-badge ${c.urgent ? 'urgent' : ''}">${escapeHtml(c.dday)}</span>
+              <span class="cat-date">${escapeHtml(c.date)}</span>
             </div>
-            <div class="cat-event">${c.event}</div>
-            <div class="cat-hint">${c.hint}</div>
+            <div class="cat-event">${escapeHtml(c.event)}</div>
+            <div class="cat-hint">${escapeHtml(c.hint)}</div>
           </div>
         `).join('');
 
         document.getElementById('newsFilters').innerHTML = content.filters.map(f => `
-          <button type="button" class="filter-chip ${state.newsFilter === f.id ? 'active' : ''}" data-filter="${f.id}">${f.label}</button>
+          <button type="button" class="filter-chip ${state.newsFilter === f.id ? 'active' : ''}" data-filter="${escapeHtml(f.id)}">${escapeHtml(f.label)}</button>
         `).join('');
 
         const filtered = content.news.filter(item => {
@@ -3464,21 +3499,32 @@
           return item.impact === state.newsFilter;
         });
 
+        if (!filtered.length) {
+          document.getElementById('newsList').innerHTML = '<div class="news-empty">해당 필터에 해당하는 최신 기사가 없습니다.</div>';
+          return;
+        }
+
         document.getElementById('newsList').innerHTML = filtered.map(item => {
           const isExp = state.expandedNewsId === item.id;
+          const impactCls = ['fear', 'greed', 'neutral'].includes(item.impact) ? item.impact : 'neutral';
+          const safeUrl = (typeof item.url === 'string' && /^https?:\/\//i.test(item.url)) ? item.url : '';
+          const linkHtml = safeUrl
+            ? `<a class="news-origin-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer">원문 기사 보기 ↗</a>`
+            : '';
           return `
-            <article class="news-card ${isExp ? 'expanded' : ''}" data-id="${item.id}">
+            <article class="news-card ${isExp ? 'expanded' : ''}" data-id="${escapeHtml(item.id)}">
               <div class="news-top-tags">
                 <div class="tag-left">
-                  <span class="impact-pill ${item.impact}">${item.impactText}</span>
-                  <span class="ind-link-tag">${item.linkedInd}</span>
+                  <span class="impact-pill ${impactCls}">${escapeHtml(item.impactText)}</span>
+                  <span class="ind-link-tag">${escapeHtml(item.linkedInd)}</span>
                 </div>
-                <span class="news-source tabular-nums">${item.source}</span>
+                <span class="news-source tabular-nums">${escapeHtml(item.source)}</span>
               </div>
-              <div class="news-title">${item.title}</div>
+              <div class="news-title">${escapeHtml(item.title)}</div>
               <div class="debate-box">
-                <div class="debate-row"><span class="debate-label-bull">긍정 시각</span>${item.bull}</div>
-                <div class="debate-row"><span class="debate-label-bear">우려 시각</span>${item.bear}</div>
+                <div class="debate-row"><span class="debate-label-bull">긍정 시각</span>${escapeHtml(item.bull)}</div>
+                <div class="debate-row"><span class="debate-label-bear">우려 시각</span>${escapeHtml(item.bear)}</div>
+                ${linkHtml}
               </div>
             </article>
           `;
@@ -3956,6 +4002,7 @@
       });
 
       document.getElementById('newsList').addEventListener('click', (e) => {
+        if (e.target.closest('a')) return;
         const card = e.target.closest('.news-card');
         if (!card) return;
         const id = card.dataset.id;
@@ -4116,12 +4163,31 @@
                 hynix: live.tickers.hynix || TICKER_SNAPSHOT.hynix
               };
             }
+            if (live.pulse) {
+              ['qqq', 'semi'].forEach(m => {
+                const src = live.pulse[m];
+                if (!src) return;
+                PULSE_CONTENT[m] = {
+                  briefingTitle: src.briefingTitle || PULSE_CONTENT[m].briefingTitle,
+                  mood: src.mood || PULSE_CONTENT[m].mood,
+                  lines: (Array.isArray(src.lines) && src.lines.length) ? src.lines : PULSE_CONTENT[m].lines,
+                  catalysts: (Array.isArray(src.catalysts) && src.catalysts.length) ? src.catalysts : PULSE_CONTENT[m].catalysts,
+                  filters: (Array.isArray(src.filters) && src.filters.length) ? src.filters : PULSE_CONTENT[m].filters,
+                  news: (Array.isArray(src.news) && src.news.length) ? src.news : PULSE_CONTENT[m].news
+                };
+              });
+              const curNews = PULSE_CONTENT[state.market].news || [];
+              if (state.expandedNewsId && !curNews.some(n => n.id === state.expandedNewsId)) {
+                state.expandedNewsId = null;
+              }
+            }
             const dateEl = document.getElementById('heroDateLabel');
             if (dateEl) dateEl.textContent = TICKER_SNAPSHOT.latestDate;
             renderMarketPills();
             renderTickers();
             renderHeroUI();
             renderFixedIndicators();
+            renderPulseNews();
             rebuildSeries(true);
           }
         } catch (err) {
